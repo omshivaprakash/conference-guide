@@ -326,6 +326,24 @@
    "licenseUrl": null,
    "source": "https://commons.wikimedia.org/wiki/File:Vibrant_Gujarat_Logo.png"
   },
+  "nullcon": {
+   "src": "images/logos/nullcon.png",
+   "credit": "Nullcon, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://nullcon.net"
+  },
+  "c0c0n": {
+   "src": "images/logos/c0c0n.png",
+   "credit": "c0c0n, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://c0c0n.org"
+  },
+  "codscomad": {
+   "src": "images/logos/codscomad.png",
+   "credit": "ACM IKDD Conference on Data Science, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://ikdd.acm.org"
+  },
   "hipc": {
    "src": "images/logos/hipc.png",
    "credit": "IEEE International Conference on High Performance Computing, Data and Analytics, official website",
@@ -350,6 +368,12 @@
    "license": "Logo of its owner, shown to identify the conference",
    "source": "https://www.bharat-mobility.com"
   },
+  "asi": {
+   "src": "images/logos/asi.ico",
+   "credit": "Astronomical Society of India Annual Meeting, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://astron-soc.in"
+  },
   "csi": {
    "src": "images/logos/csi.ico",
    "credit": "Cardiological Society of India Annual Conference, official website",
@@ -361,6 +385,12 @@
    "credit": "PEDICON, official website",
    "license": "Logo of its owner, shown to identify the conference",
    "source": "https://iapindia.org"
+  },
+  "ancips": {
+   "src": "images/logos/ancips.png",
+   "credit": "Annual National Conference of the Indian Psychiatric Society, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://indianpsychiatricsociety.org"
   },
   "asicon": {
    "src": "images/logos/asicon.jpg",
@@ -397,6 +427,12 @@
    "credit": "Kautilya Economic Conclave, official website",
    "license": "Logo of its owner, shown to identify the conference",
    "source": "https://iegindia.org"
+  },
+  "ihc": {
+   "src": "images/logos/ihc.png",
+   "credit": "Indian History Congress, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://indianhistorycongress.com"
   },
   "iea": {
    "src": "images/logos/iea.png",
@@ -493,6 +529,12 @@
    "license": "Logo of its owner, shown to identify the conference",
    "source": "https://slush.org"
   },
+  "fosdem": {
+   "src": "images/logos/fosdem.svg",
+   "credit": "FOSDEM, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://fosdem.org"
+  },
   "pyconus": {
    "src": "images/logos/pyconus.png",
    "credit": "PyCon US, official website",
@@ -523,6 +565,12 @@
    "credit": "AAAI Conference on Artificial Intelligence, official website",
    "license": "Logo of its owner, shown to identify the conference",
    "source": "https://aaai.org"
+  },
+  "kdd": {
+   "src": "images/logos/kdd.png",
+   "credit": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://kdd.org"
   },
   "ijcai": {
    "src": "images/logos/ijcai.png",

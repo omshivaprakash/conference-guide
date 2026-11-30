@@ -1,7 +1,7 @@
 {
- "checked": "2026-11-27",
+ "checked": "2026-11-30",
  "conferences": 159,
- "matched": 62,
+ "matched": 64,
  "unmatched": [
   "bts",
   "ntlf",
@@ -47,7 +47,6 @@
   "sxsw",
   "reinvent",
   "kubecon",
-  "slush",
   "vivatech",
   "pyconus",
   "chi",
@@ -96,7 +95,6 @@
   "educause",
   "wise",
   "asugsv",
-  "iac",
   "spacesym",
   "electronica",
   "africatech"
@@ -217,6 +215,12 @@
    "status": 0
   },
   {
+   "id": "iauga",
+   "issue": "link failed",
+   "url": "https://www.iau.org",
+   "status": 0
+  },
+  {
    "id": "iisf",
    "issue": "link failed",
    "url": "https://www.scienceindiafest.org",
@@ -233,12 +237,6 @@
    "issue": "link failed",
    "url": "https://sciencecongress.nic.in",
    "status": 0
-  },
-  {
-   "id": "pedicon",
-   "issue": "link failed",
-   "url": "https://iapindia.org",
-   "status": 525
   },
   {
    "id": "interaction",
@@ -289,6 +287,12 @@
    "issue": "since differs",
    "ours": 1909,
    "wikidata": 1908
+  },
+  {
+   "id": "unga",
+   "issue": "since differs",
+   "ours": 1946,
+   "wikidata": 1945
   },
   {
    "id": "wwdc",
