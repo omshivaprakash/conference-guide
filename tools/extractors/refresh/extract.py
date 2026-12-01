@@ -2,6 +2,7 @@
 
     python3 tools/extractors/refresh/extract.py            # what the weekly workflow runs
     python3 tools/extractors/refresh/extract.py selftest   # offline check of the matching and merge rules
+    python3 tools/extractors/refresh/extract.py issue      # report.json as the body of the review issue
 
 What it changes in catalog.json (only these, so hand-checked facts are never overwritten):
 - adds `wikidata` (the item id) once a conference is matched: a Wikidata search by name whose
@@ -132,6 +133,23 @@ def main():
     print(f"{len(changed)} records updated, {report['matched']} matched on Wikidata, {len(issues)} issues to review")
 
 
+def issue(report):
+    """Markdown for the one open GitHub issue that lists what the refresh could not fix by itself."""
+    todo = [i for i in report['issues'] if i['issue'] != 'link blocks robots']  # sites that refuse bots are not broken
+    if not todo:
+        return f"Nothing to review after the refresh on {report['checked']}.\n"
+    lines = [f"The refresh on {report['checked']} found {len(todo)} things for a person to check. "
+             'This issue is rewritten after every refresh and closes itself once the list is empty.', '']
+    for kind in dict.fromkeys(i['issue'] for i in todo):
+        lines.append(f'### {kind.capitalize()}')
+        for i in todo:
+            if i['issue'] == kind:
+                rest = ', '.join(f'{k}: {v}' for k, v in i.items() if k not in ('id', 'issue'))
+                lines.append(f"- [ ] `{i['id']}` {rest}")
+        lines.append('')
+    return '\n'.join(lines)
+
+
 def selftest():
     entity = {'claims': {'P856': [{'mainsnak': {'datavalue': {'value': 'https://www.ces.tech/'}}}],
                          'P571': [{'mainsnak': {'datavalue': {'value': {'time': '+1967-00-00T00:00:00Z'}}}}]}}
@@ -147,8 +165,14 @@ def selftest():
     assert issues == [{'id': 'ces', 'issue': 'since differs', 'ours': 1970, 'wikidata': 1967}]
     text = '{\n"conferences": [\n{"id": "a", "x": 1},\n{"id": "b", "x": 2}\n]\n}\n'
     assert json.loads(write_catalog(text, [{'id': 'a', 'x': 3}]))['conferences'] == [{'id': 'a', 'x': 3}, {'id': 'b', 'x': 2}]
+    assert issue({'checked': 'd', 'issues': [{'id': 'x', 'issue': 'link blocks robots'}]}).startswith('Nothing to review')
+    body = issue({'checked': 'd', 'issues': [{'id': 'ces', 'issue': 'link failed', 'url': 'u', 'status': 404}]})
+    assert '### Link failed' in body and '- [ ] `ces` url: u, status: 404' in body, body
     print('selftest passed')
 
 
 if __name__ == '__main__':
-    selftest() if sys.argv[1:] == ['selftest'] else main()
+    if sys.argv[1:] == ['issue']:
+        print(issue(json.load(open(REPORT, encoding='utf-8'))), end='')
+    else:
+        selftest() if sys.argv[1:] == ['selftest'] else main()
