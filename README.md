@@ -130,6 +130,8 @@ The home page works out its counts, "this month" and "coming up" from `catalog.j
 
 ### Adding a conference
 
+To suggest one without editing files, [open the "Suggest an event" form](https://github.com/omshivaprakash/conference-guide/issues/new?template=suggest-event.yml).
+
 Add one line to `conferences` in `catalog.json`. If its city is new, add the city to `places`. If its `every` text is new, check that `cadenceOf` in `app.js` reads it (the check will tell you). Run `node check-catalog.mjs` and open a pull request. To add an edition, append a record to `data/editions.json` the same way.
 
 ---
