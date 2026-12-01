@@ -22,6 +22,7 @@ jobs:
       - name: Photos
         run: python3 tools/extractors/photos/extract.py
       - name: Next edition dates
+        continue-on-error: true   # a Wikidata outage must not stop the rest of the refresh being saved
         run: python3 tools/extractors/next/extract.py
       - name: Home page
         run: python3 tools/extractors/home/extract.py
