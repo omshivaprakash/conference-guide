@@ -238,8 +238,6 @@ dialog h4 { margin: 10px 0 2px; font-size: 13px; font-weight: 700; }
 .vb.roam { display: block; text-align: left; color: var(--accent); font-weight: 600; }
 
 /* One screen, no page scroll (LitFest pattern): stream cards page like results, and the home stats take turns in one insight strip */
-.results.streams { --row: 90px; }
-.results.streams .fcard { height: 100%; }
 .lins { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; position: relative; min-height: 84px; margin: 0 0 8px; padding: 8px 10px 18px; border-radius: 12px; background: var(--surface); cursor: pointer; }
 .lins[hidden] { display: none; }
 .lit { flex: 1; min-width: 0; }
@@ -257,11 +255,37 @@ dialog h4 { margin: 10px 0 2px; font-size: 13px; font-weight: 700; }
 .ldots button { position: relative; width: 16px; height: 14px; padding: 0; border: 0; background: none; }
 .ldots button::after { content: ''; position: absolute; left: 3px; right: 3px; top: 5px; height: 4px; border-radius: 2px; background: var(--muted); opacity: .35; }
 .ldots button[aria-current="true"]::after { background: var(--accent); opacity: 1; }
-@media (max-width: 860px) { .results.streams { --columns: 2; } }
-@media (max-width: 560px) { #home .sub { display: none; } .results.streams { --columns: 1; } .liv { flex-basis: 96px; } .lit b { font-size: .9rem; } }
+@media (max-width: 560px) { #home .sub { display: none; } .liv { flex-basis: 96px; } .lit b { font-size: .9rem; } }
 /* Short screens keep a compact strip: headline and links only */
 @media (max-height: 640px) { .lins { min-height: 0; padding-top: 6px; } .lins .liv, .lit > span:not(.lgos) { display: none; } }
 #d-kpis { grid-template-columns: repeat(4, 1fr); }
 #discover .bars { height: clamp(40px, 8vh, 90px); }
 /* Phones in landscape: drop the heading and tiles so the strip and at least one row of cards fit */
 @media (max-height: 460px) { #home .top, #home-kpis { display: none; } }
+
+/* Home: every type of conference as a chip, then what is happening now in India and internationally */
+.hh { margin: 0 0 4px; font: 700 .95rem/1.2 var(--display); }
+.types { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 8px; }
+.types .hh { flex-basis: 100%; }
+.tchip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--fg); font: 600 12.5px var(--body); }
+.tchip:hover { border-color: var(--accent); }
+.tchip .ti { color: var(--accent); }
+.tchip em { font-style: normal; font-weight: 500; color: var(--muted); }
+#home-now { display: flex; flex-direction: column; }
+.nowgrid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr); gap: 10px; }
+.nowlist > [hidden] { display: none; }
+.nowcol { min-height: 0; display: flex; flex-direction: column; }
+.nowhead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.nowhead h3 { margin: 0 0 4px; font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.nowhead .lgo { padding: 0; }
+.results.nowlist { --columns: 1; --row: 64px; flex: 1; min-height: 0; overflow: hidden; }
+/* Phones: drop the heading and tiles, keep the strip to its headline, and show now as two columns of name-and-date rows */
+@media (max-width: 560px) {
+  #home h1, #home-kpis { display: none; }
+  #home .lins { min-height: 0; padding-top: 6px; } #home .lins .liv, #home .lit > span:not(.lgos) { display: none; }
+  .tchip { padding: 3px 8px; font-size: 11.5px; }
+  .results.nowlist { --row: 46px; gap: 6px; }
+  .nowlist .thumbnail, .nowlist .card-copy { display: none; }
+  .nowlist .result { padding: 5px 8px; }
+  .nowlist .card-title { display: block; white-space: nowrap; text-overflow: ellipsis; font-size: .88rem; }
+}

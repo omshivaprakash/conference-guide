@@ -246,7 +246,7 @@ async function start() {
     return () => {
       const card = button('', 'result', () => showConference(record));
       const copy = element('span', '', 'result-copy');
-      copy.append(element('span', [streamNames(record)[0], record.month, record.cadence, record.editions && `${record.editions.length} edition${record.editions.length > 1 ? 's' : ''}`].filter(Boolean).join(' · '), 'tag'), element('span', record.name, 'card-title'), element('span', [place(record), record.org].filter(Boolean).join(' · '), 'card-copy'));
+      copy.append(element('span', [streamNames(record)[0], when(record), record.cadence, record.editions && `${record.editions.length} edition${record.editions.length > 1 ? 's' : ''}`].filter(Boolean).join(' · '), 'tag'), element('span', record.name, 'card-title'), element('span', [place(record), record.org].filter(Boolean).join(' · '), 'card-copy'));
       const logo = photos.logos?.[record.id];
       const icon = element('span', logo ? '' : initials(record.short), logo ? 'thumbnail logo' : 'thumbnail');
       icon.setAttribute('aria-hidden', 'true');
@@ -310,16 +310,6 @@ async function start() {
       [streams.length, 'streams'],
       [conferences.filter(record => record.months.includes(new Date().getMonth())).length, `usually in ${MONTHS[new Date().getMonth()]}`]
     ]);
-    // Stream cards page like the conference list, so home fits one screen (LitFest's festival cards do the same).
-    showPage(byId('festival-cards'), streams.map(stream => () => {
-      const records = conferences.filter(record => record.streams.includes(stream.id));
-      const card = button('', 'fcard', () => go(stream.id, 'discover'));
-      const copy = element('span');
-      const inIndia = records.filter(record => record.region === 'India').length;
-      copy.append(element('h3', stream.name), element('span', records.slice(0, 3).map(record => record.short).join(', '), 'd'), element('span', `${inIndia} in India · ${records.length - inIndia} worldwide`, 'r'));
-      card.append(element('span', stream.icon, 'thumbnail'), copy, element('span', String(records.length), 'badge'));
-      return card;
-    }));
     // The home stats take turns in one strip, as LitFest's insights do; "Explore this" opens the full panel in the sheet.
     const thisMonth = new Date().getMonth();
     // Known dates in the next three months first, by date; then conferences without a known date that usually meet then.
@@ -336,6 +326,28 @@ async function start() {
       return row;
     };
     const sheet = (title, category, rows) => () => { open(title, category); content.append(...rows()); };
+    // Every type of conference stays in view as one chip each, so nobody has to page to find them.
+    byId('home-types').replaceChildren(element('h2', `${streams.length} types of conference`, 'hh'), ...streams.map(stream => {
+      const chip = button('', 'tchip', () => go(stream.id, 'discover'));
+      chip.append(element('span', stream.icon, 'ti'), stream.name, element('em', number(conferences.filter(record => record.streams.includes(stream.id)).length)));
+      return chip;
+    }));
+    // Happening now: on today where next dates are known, otherwise usually held this month; India and international side by side.
+    const isNow = record => (nextDates[record.id] ? nextDates[record.id].start <= today : record.months.includes(thisMonth));
+    const nowRecords = conferences.filter(isNow).sort((a, b) => Boolean(nextDates[b.id]) - Boolean(nextDates[a.id]) || a.name.localeCompare(b.name));
+    const nowColumn = (title, records) => {
+      const column = element('section', '', 'nowcol');
+      const head = element('div', '', 'nowhead');
+      head.append(element('h3', `${title} · ${records.length}`), button('See all ›', 'lgo', sheet(`Happening now: ${title}`, MONTHS[thisMonth], () => records.map(record => conferenceRow(record)))));
+      const cards = element('div', '', 'results nowlist');
+      cards.append(...(records.length ? records.map(record => result(record)()) : [element('p', 'Nothing on right now.', 'empty')]));
+      column.append(head, cards);
+      return column;
+    };
+    const nowGrid = element('div', '', 'nowgrid');
+    nowGrid.append(nowColumn('In India', nowRecords.filter(record => record.region === 'India')), nowColumn('International', nowRecords.filter(record => record.region !== 'India')));
+    byId('home-now').replaceChildren(element('h2', `Happening now · ${MONTHS[thisMonth]}`, 'hh'), nowGrid);
+    fitNow();
     const upTo = `${MONTHS[thisMonth]} to ${MONTHS[(thisMonth + 2) % 12]}`;
     insights = [
       { h: `${conferences.filter(record => record.months.includes(thisMonth)).length} conferences usually meet in ${MONTHS[thisMonth]}`, s: 'Conferences by usual month. Tap a bar to see what is on.', v: monthBars(conferences), act: () => listWith('', month, MONTHS[thisMonth]) },
@@ -385,6 +397,16 @@ async function start() {
   }
   // Tapping the strip outside its buttons and dots shows the next insight.
   byId('home-insight').addEventListener('click', event => { if (!event.target.closest('button, circle')) showInsight(insight + 1); });
+
+  // Show only the cards that fit whole in each "Happening now" column; "See all" lists the rest.
+  function fitNow() {
+    for (const list of document.querySelectorAll('.nowlist')) {
+      for (const card of list.children) card.hidden = false;
+      const bottom = list.getBoundingClientRect().bottom;
+      for (const card of list.children) card.hidden = card.getBoundingClientRect().bottom > bottom + 1;
+    }
+  }
+  new ResizeObserver(fitNow).observe(byId('home-now'));
 
   // Discover: one stream
   function renderDiscover(stream) {
@@ -544,7 +566,7 @@ async function start() {
     byId('home').hidden = view !== 'home';
     byId('discover').hidden = view !== 'discover';
     byId('archive').hidden = view !== 'list';
-    byId('pager').hidden = view === 'map';
+    byId('pager').hidden = view === 'map' || view === 'home';
     byId('explore').hidden = view !== 'map';
     if (view === 'home') renderHome();
     else if (view === 'discover') renderDiscover(selected);
@@ -591,7 +613,7 @@ async function start() {
       if (target === grid && target.offsetParent) paginate();
     }
   });
-  for (const target of [results, byId('festival-cards'), byId('d-shelf')]) resized.observe(target);
+  for (const target of [results, byId('d-shelf')]) resized.observe(target);
 
   window.addEventListener('popstate', () => {
     readLocation();
