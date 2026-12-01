@@ -32,6 +32,13 @@ function options(select, values, defaultLabel) {
 }
 const normalize = value => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 const number = value => value.toLocaleString('en-IN');
+// "12–15 Mar 2027" from ISO days; the end is optional.
+function dateRange(start, end) {
+  const show = (iso, parts) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { timeZone: 'UTC', ...parts });
+  if (!end) return show(start, { day: 'numeric', month: 'short', year: 'numeric' });
+  const [a, b] = [start.slice(0, 7), end.slice(0, 7)];
+  return `${show(start, a === b ? { day: 'numeric' } : start.slice(0, 4) === end.slice(0, 4) ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' })}–${show(end, { day: 'numeric', month: 'short', year: 'numeric' })}`;
+}
 const initials = name => {
   const words = name.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   return (words.length > 1 ? words.slice(0, 2).map(part => part[0]).join('') : words[0].slice(0, 3)).toUpperCase();
@@ -75,7 +82,11 @@ async function start() {
   const { streams, places, conferences, updated } = await response.json();
   // Editions (people, sessions, awards) and their openly licensed photos are separate files; the guide works without them.
   const optional = url => fetch(url).then(reply => (reply.ok ? reply.json() : null)).catch(() => null);
-  const [editionData, photoData] = await Promise.all([optional('data/editions.json'), optional('data/photos.json')]);
+  const [editionData, photoData, nextData] = await Promise.all([optional('data/editions.json'), optional('data/photos.json'), optional('data/next.json')]);
+  // Next edition where a date is known (data/next.json, refreshed twice a week); a date already over is ignored.
+  const today = new Date().toISOString().slice(0, 10);
+  const nextDates = Object.fromEntries(Object.entries(nextData?.next || {}).filter(([, event]) => (event.end || event.start) >= today));
+  const when = record => (nextDates[record.id] ? dateRange(nextDates[record.id].start, nextDates[record.id].end) : record.month);
   const { editions = [], people = {} } = editionData || {};
   const photos = photoData || { people: {}, editions: {} };
   const streamMap = new Map(streams.map(stream => [stream.id, stream]));
@@ -131,12 +142,15 @@ async function start() {
   function showConference(record) {
     open(record.name, streamNames(record).join(' · '));
     content.append(element('p', [place(record), `usually ${record.month}`, record.every, record.since && `since ${record.since}`].filter(Boolean).join(' · '), 'meta'));
+    const next = nextDates[record.id];
+    if (next) content.append(element('p', `Next edition: ${dateRange(next.start, next.end)}${next.place ? `, ${next.place}` : ''}`, 'meta'));
     if (record.org) content.append(element('p', `Organised by ${record.org}`, 'meta'));
     if (photos.logos?.[record.id]) content.append(figure({ alt: `${record.short} logo`, ...photos.logos[record.id] }, 'logo-photo'));
     content.append(element('p', record.desc));
     list('Links', [
       record.url ? source(record.url, 'Official website') : source(`https://duckduckgo.com/?q=${encodeURIComponent(record.name)}`, 'Search the web for its official site'),
-      /^Q\d+$/.test(record.wikidata || '') && source(`https://www.wikidata.org/wiki/${record.wikidata}`, 'Wikidata')
+      /^Q\d+$/.test(record.wikidata || '') && source(`https://www.wikidata.org/wiki/${record.wikidata}`, 'Wikidata'),
+      next && source(next.source, 'Source for the next dates')
     ].filter(Boolean));
     content.append(element('p', 'Dates and venues move. Check the official site before you plan travel or submit a paper.', 'meta'));
     for (const event of record.editions || []) showEdition(record, event);
@@ -308,14 +322,17 @@ async function start() {
     }));
     // The home stats take turns in one strip, as LitFest's insights do; "Explore this" opens the full panel in the sheet.
     const thisMonth = new Date().getMonth();
-    const soon = [0, 1, 2].flatMap(step => conferences.filter(record => record.months[0] === (thisMonth + step) % 12));
+    // Known dates in the next three months first, by date; then conferences without a known date that usually meet then.
+    const limit = new Date(); limit.setMonth(limit.getMonth() + 3);
+    const dated = conferences.filter(record => nextDates[record.id]?.start <= limit.toISOString().slice(0, 10)).sort((a, b) => nextDates[a.id].start.localeCompare(nextDates[b.id].start));
+    const soon = [...dated, ...[0, 1, 2].flatMap(step => conferences.filter(record => !nextDates[record.id] && record.months[0] === (thisMonth + step) % 12))];
     const recent = conferences.filter(record => record.editions).sort((a, b) => b.editions[0].year - a.editions[0].year);
     const cadences = tally(conferences, record => [record.cadence]).filter(([name]) => name);
     const indiaStreams = tally(india, record => record.streams);
     const hosts = tally(conferences, record => (record.country ? [record.country] : []));
     const conferenceRow = (record, text) => {
       const row = element('span');
-      row.append(button(text || record.name, 'credit-link', () => showConference(record)), ` · ${record.city || record.country || 'rotates'} · ${record.month}`);
+      row.append(button(text || record.name, 'credit-link', () => showConference(record)), ` · ${record.city || record.country || 'rotates'} · ${when(record)}`);
       return row;
     };
     const sheet = (title, category, rows) => () => { open(title, category); content.append(...rows()); };
