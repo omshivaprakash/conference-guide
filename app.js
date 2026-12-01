@@ -230,7 +230,7 @@ async function start() {
     section('Open data', 'The list is open data under ', ['https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0'], '. See ', [`${G}/blob/main/LICENSE-DATA.md`, 'the data licence'], ' and ', [`${G}/blob/main/CITATION.cff`, 'how to cite'], '. The code is MIT.');
     section('Your privacy', 'No account, no tracking, no analytics and no cookies. Pages, data and fonts are served from this site. Conference sites open only when you tap them.');
     section('Use it as an app', 'Add it to your home screen from your browser’s menu, and it opens offline once you have visited.');
-    section('Corrections and additions', 'Missing a conference, or spotted a wrong month? ', [`${G}/issues/new`, 'Open an issue on GitHub'], ' and say what and where.');
+    section('Corrections and additions', 'Missing a conference, or spotted a wrong month? ', [`${G}/issues/new?template=suggest-event.yml`, 'Suggest an event on GitHub'], ' with the form, or open any issue to report a mistake.');
     content.append(about);
   }
   byId('open-about').addEventListener('click', showAbout);

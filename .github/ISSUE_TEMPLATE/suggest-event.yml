@@ -1,0 +1,107 @@
+name: Suggest an event
+description: Ask for a recurring conference to be added to the guide.
+title: "Add: "
+labels: ["new event"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks! Fill in what you know. The official site matters most, since every entry is checked against it.
+  - type: input
+    id: name
+    attributes:
+      label: Full name
+      placeholder: Bengaluru Tech Summit
+    validations:
+      required: true
+  - type: input
+    id: short
+    attributes:
+      label: Short name
+      placeholder: BTS
+  - type: input
+    id: url
+    attributes:
+      label: Official website
+      placeholder: https://www.bengalurutechsummit.com
+    validations:
+      required: true
+  - type: dropdown
+    id: streams
+    attributes:
+      label: Stream
+      description: Pick one or more. The first is the main one.
+      multiple: true
+      options:
+        - Technology (tech)
+        - AI and data (ai)
+        - Cybersecurity (security)
+        - Science (science)
+        - Medicine and health (medicine)
+        - Business and startups (business)
+        - Design (design)
+        - Climate and energy (climate)
+        - Policy and society (policy)
+        - Humanities and social sciences (humanities)
+        - Education (education)
+        - Engineering and space (engineering)
+    validations:
+      required: true
+  - type: input
+    id: city
+    attributes:
+      label: Host city
+      description: Leave blank if it moves from city to city.
+  - type: input
+    id: country
+    attributes:
+      label: Host country
+      description: Leave blank if it moves between countries.
+  - type: dropdown
+    id: region
+    attributes:
+      label: Region
+      options:
+        - India
+        - Asia
+        - Europe
+        - North America
+        - Latin America
+        - Africa
+        - Middle East
+        - Oceania
+        - Worldwide
+    validations:
+      required: true
+  - type: input
+    id: month
+    attributes:
+      label: Usual month
+      placeholder: November, or August to October
+    validations:
+      required: true
+  - type: input
+    id: every
+    attributes:
+      label: How often
+      placeholder: Annual, or Every two years, odd years
+    validations:
+      required: true
+  - type: input
+    id: since
+    attributes:
+      label: First held (year)
+      placeholder: "1998"
+  - type: input
+    id: org
+    attributes:
+      label: Organiser
+  - type: textarea
+    id: desc
+    attributes:
+      label: What is it?
+      description: One or two sentences on what it covers and who goes.
+  - type: textarea
+    id: sources
+    attributes:
+      label: Anything else
+      description: Links that confirm the dates or place, or a note for us.

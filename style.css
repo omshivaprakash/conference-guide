@@ -26,6 +26,7 @@ h2 { font: 700 1.1rem/1.15 var(--display); margin: 0; }
 .brand .lgm { width: 24px; height: 24px; border-radius: 7px; }
 .brand .bt { flex: 1; min-width: 0; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brand .bb { display: flex; gap: 6px; margin-left: auto; }
+a.fsearch { display: inline-flex; align-items: center; color: inherit; text-decoration: none; }
 .fsearch { flex: 0 0 auto; height: 30px; border: 1px solid var(--line); border-radius: 999px; background: #fff; padding: 0 11px; font: 600 12.5px var(--body); white-space: nowrap; }
 .fsearch:hover { border-color: var(--fg); }
 .fb-l { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 5px; border-bottom: 1px solid var(--line); }
@@ -201,7 +202,7 @@ dialog h4 { margin: 10px 0 2px; font-size: 13px; font-weight: 700; }
   .homeexplore { grid-template-columns: 1fr; }
 }
 @media (max-height: 700px) { .discover-chart, #discover .panel { display: none; } }
-@media (max-width: 420px) { .brand { gap: 4px; } .brand b { font-size: .95rem; } .brand .bb { gap: 4px; } .fsearch { padding: 0 8px; font-size: 11.5px; } }
+@media (max-width: 420px) { .brand { gap: 4px; } .brand .wm { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .brand .bb { gap: 4px; } .fsearch { padding: 0 8px; font-size: 11.5px; } }
 
 #home-kpis { grid-template-columns: repeat(6, 1fr); }
 @media (max-width: 720px) { #home-kpis { grid-template-columns: repeat(3, 1fr); } }
