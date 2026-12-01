@@ -21,15 +21,17 @@ jobs:
         run: python3 -u tools/extractors/refresh/extract.py
       - name: Photos
         run: python3 tools/extractors/photos/extract.py
+      - name: Next edition dates
+        run: python3 tools/extractors/next/extract.py
       - name: Home page
         run: python3 tools/extractors/home/extract.py
       - name: Commit if the data changed
         run: |
-          if [ -z "$(git status --porcelain -- catalog.json data/refresh data/photos.json images README.md)" ]; then echo "No changes"; exit 0; fi
+          if [ -z "$(git status --porcelain -- catalog.json data/refresh data/photos.json data/next.json images README.md)" ]; then echo "No changes"; exit 0; fi
           node --check app.js && node check-catalog.mjs
           git config user.name omshivaprakash
           git config user.email 115216+omshivaprakash@users.noreply.github.com
-          git add catalog.json data/refresh data/photos.json images README.md
+          git add catalog.json data/refresh data/photos.json data/next.json images README.md
           git commit -m "Refresh conference data"
           for wait in 5 15 30 60; do git pull --rebase && git push && exit 0; sleep $wait; done
           exit 1
