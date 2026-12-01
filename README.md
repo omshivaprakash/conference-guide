@@ -52,7 +52,7 @@ India includes, for example, Bengaluru Tech Summit, India Mobile Congress, Nullc
 
 Mostly, with care.
 
-- Each entry is **hand-listed** from the conference's official site and organiser. Every India entry was checked online in November 2026, and a weekly job flags dead links and disagreements with Wikidata.
+- Each entry is **hand-listed** from the conference's official site and organiser. Every India entry was checked online in November 2026, and a twice-weekly job flags dead links and disagreements with Wikidata.
 - **The month is the usual one.** Dates, venues and host cities change, and some conferences skip years. The official site is always the final word, and every entry links to it (or offers a web search where we have no confirmed site).
 - Conferences that **move between cities** sit at their country's centre on the map, drawn as a hollow dot. Those that move between countries are listed beside the map instead.
 
@@ -112,19 +112,21 @@ What happened at one year of a conference. It is a separate file so the catalogu
 
 ### Photos (`data/photos.json`, `images/`)
 
-Every Monday `tools/extractors/photos/extract.py` takes the lead image of each `wiki` article, keeps it only if Wikimedia Commons lists a free licence (CC0, CC BY, CC BY-SA or public domain), saves a small copy in `images/`, and records the photographer, licence and Commons page. The site serves the copies itself and shows the credit under each photo.
+Every Monday and Thursday `tools/extractors/photos/extract.py` takes the lead image of each `wiki` article, keeps it only if Wikimedia Commons lists a free licence (CC0, CC BY, CC BY-SA or public domain), saves a small copy in `images/`, and records the photographer, licence and Commons page. The site serves the copies itself and shows the credit under each photo.
 
 The same step keeps a logo for every conference in `images/logos/<id>`: the Wikidata logo on Commons when the conference has a `wikidata` id and a logo there, otherwise the icon its official site declares. Site logos belong to their owners and are shown only to identify the conference, credited to the site. A saved logo is not fetched again; delete the file to refresh it.
 
-### Weekly refresh
+### Twice-weekly refresh
 
-Every Monday, GitHub Actions runs `tools/extractors/refresh/extract.py` (`.github/workflows/refresh.yml`, or run it by hand from the Actions tab). It:
+Every Monday and Thursday, GitHub Actions runs `tools/extractors/refresh/extract.py` (`.github/workflows/refresh.yml`, or run it by hand from the Actions tab). It:
 
 - checks every official link and lists dead or moved ones;
 - matches each conference to Wikidata, but only when the Wikidata item's official website is on the same site as ours, and stores its `wikidata` id;
 - fills in a missing first year from Wikidata, and never overwrites a year or anything else we checked by hand.
 
-Anything else it finds, such as Wikidata giving a different first year or website, goes into `data/refresh/report.json` for a person to review. It commits only when something changed.
+Anything else it finds, such as Wikidata giving a different first year or website, goes into `data/refresh/report.json` for a person to review. Then `tools/extractors/home/extract.py` sets `updated` in `catalog.json` (shown on the home page) and rewrites the counts in this README. It commits only when something changed.
+
+The home page works out its counts, "this month" and "coming up" from `catalog.json` and today's date on every visit, so it is never out of date. When `catalog.json` or `data/editions.json` is edited by hand, `.github/workflows/home.yml` runs the same home step straight after the push.
 
 ### Adding a conference
 

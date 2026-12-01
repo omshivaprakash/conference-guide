@@ -1,0 +1,29 @@
+# Keeps the home page date and README counts in step when conferences or editions are edited by hand.
+# The twice-weekly refresh runs the same step, and the home page works out "this month" and "coming up" on every visit.
+name: home
+on:
+  push:
+    branches: [main]
+    paths: [catalog.json, data/editions.json]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: data-push-refresh, cancel-in-progress: false }
+jobs:
+  home:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Home page
+        run: python3 tools/extractors/home/extract.py
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet; then echo "No changes"; exit 0; fi
+          node --check app.js && node check-catalog.mjs
+          git config user.name omshivaprakash
+          git config user.email 115216+omshivaprakash@users.noreply.github.com
+          git add catalog.json README.md
+          git commit -m "Update home page"
+          for wait in 5 15 30 60; do git pull --rebase && git push && exit 0; sleep $wait; done
+          exit 1

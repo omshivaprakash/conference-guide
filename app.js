@@ -72,7 +72,7 @@ async function start() {
   const results = byId('results');
   const response = await fetch('catalog.json');
   if (!response.ok) throw new Error('Catalogue unavailable');
-  const { streams, places, conferences } = await response.json();
+  const { streams, places, conferences, updated } = await response.json();
   // Editions (people, sessions, awards) and their openly licensed photos are separate files; the guide works without them.
   const optional = url => fetch(url).then(reply => (reply.ok ? reply.json() : null)).catch(() => null);
   const [editionData, photoData] = await Promise.all([optional('data/editions.json'), optional('data/photos.json')]);
@@ -284,6 +284,8 @@ async function start() {
 
   // Home
   function renderHome() {
+    // The catalogue date, kept current by the refresh and home workflows, so a visitor can see the data is fresh.
+    if (updated) byId('home-updated').textContent = `Updated ${new Date(updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}.`;
     const india = conferences.filter(record => record.region === 'India');
     const countries = new Set(conferences.map(record => record.country).filter(Boolean));
     kpis(byId('home-kpis'), [
