@@ -124,7 +124,7 @@ Every Monday and Thursday, GitHub Actions runs `tools/extractors/refresh/extract
 - matches each conference to Wikidata, but only when the Wikidata item's official website is on the same site as ours, and stores its `wikidata` id;
 - fills in a missing first year from Wikidata, and never overwrites a year or anything else we checked by hand.
 
-Anything else it finds, such as Wikidata giving a different first year or website, goes into `data/refresh/report.json` for a person to review. Then `tools/extractors/home/extract.py` sets `updated` in `catalog.json` (shown on the home page) and rewrites the counts in this README. It commits only when something changed.
+Anything else it finds, such as Wikidata giving a different first year or website, goes into `data/refresh/report.json` for a person to review. The same list (without sites that only block robots) is kept in one open GitHub issue, rewritten after each refresh and closed when nothing is left. Then `tools/extractors/home/extract.py` sets `updated` in `catalog.json` (shown on the home page) and rewrites the counts in this README. It commits only when something changed.
 
 The home page works out its counts, "this month" and "coming up" from `catalog.json` and today's date on every visit, so it is never out of date. When `catalog.json` or `data/editions.json` is edited by hand, `.github/workflows/home.yml` runs the same home step straight after the push.
 
