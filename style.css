@@ -26,6 +26,7 @@ h2 { font: 700 1.1rem/1.15 var(--display); margin: 0; }
 .brand .lgm { width: 24px; height: 24px; border-radius: 7px; }
 .brand .bt { flex: 1; min-width: 0; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brand .bb { display: flex; gap: 6px; margin-left: auto; }
+a.fsearch { display: inline-flex; align-items: center; color: inherit; text-decoration: none; }
 .fsearch { flex: 0 0 auto; height: 30px; border: 1px solid var(--line); border-radius: 999px; background: #fff; padding: 0 11px; font: 600 12.5px var(--body); white-space: nowrap; }
 .fsearch:hover { border-color: var(--fg); }
 .fb-l { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 5px; border-bottom: 1px solid var(--line); }
@@ -201,7 +202,7 @@ dialog h4 { margin: 10px 0 2px; font-size: 13px; font-weight: 700; }
   .homeexplore { grid-template-columns: 1fr; }
 }
 @media (max-height: 700px) { .discover-chart, #discover .panel { display: none; } }
-@media (max-width: 420px) { .brand { gap: 4px; } .brand b { font-size: .95rem; } .brand .bb { gap: 4px; } .fsearch { padding: 0 8px; font-size: 11.5px; } }
+@media (max-width: 420px) { .brand { gap: 4px; } .brand .wm { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .brand .bb { gap: 4px; } .fsearch { padding: 0 8px; font-size: 11.5px; } }
 
 #home-kpis { grid-template-columns: repeat(6, 1fr); }
 @media (max-width: 720px) { #home-kpis { grid-template-columns: repeat(3, 1fr); } }
@@ -237,20 +238,63 @@ dialog h4 { margin: 10px 0 2px; font-size: 13px; font-weight: 700; }
 .vb.roam { display: block; text-align: left; color: var(--accent); font-weight: 600; }
 
 /* One screen, no page scroll (LitFest pattern): every home view is a tab, and lists page like results */
-.results.streams { --row: 90px; }
-.results.streams .fcard { height: 100%; }
+.lgo { padding: 4px 0 0; border: 0; background: none; color: var(--accent); font: 700 12px var(--body); }
 #home-note { flex: 0 0 auto; padding-bottom: 6px; }
+#home-note[hidden] { display: none; }
+#home-tabs { padding-top: 0; }
 .results.vbars { --row: 28px; --columns: 2; column-gap: 24px; row-gap: 2px; }
 .results.vbars .vb { margin: 0; }
 .homechart { height: 100%; display: flex; flex-direction: column; gap: 6px; padding-bottom: 8px; }
-.homechart[hidden] { display: none; }
+.homechart[hidden], .results[hidden] { display: none; }
 .homechart .bars { flex: 1 1 0; height: auto; min-height: 0; max-height: 360px; }
 .bars.months button b { font-size: 10px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
 .homechart .map { flex: 0 1 auto; min-height: 0; }
 .homechart .hlink { align-self: flex-start; }
-@media (max-width: 860px) { .results.streams { --columns: 2; } }
-@media (max-width: 560px) { #home .sub { display: none; } .results.streams { --columns: 1; } .results.vbars { --columns: 1; } }
+@media (max-width: 560px) { #home .sub { display: none; } .results.vbars { --columns: 1; } }
 #d-kpis { grid-template-columns: repeat(4, 1fr); }
 #discover .bars { height: clamp(40px, 8vh, 90px); }
-/* Phones in landscape: drop the heading and tiles so the tabs and at least one row fit */
+/* Phones in landscape: drop the heading and tiles so the strip and at least one row of cards fit */
 @media (max-height: 460px) { #home .top, #home-kpis { display: none; } }
+
+/* Home: every type of conference as a chip, then what is happening now in India and internationally */
+.hh { margin: 0 0 4px; font: 700 .95rem/1.2 var(--display); }
+.types { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 8px; }
+.types .hh { flex-basis: 100%; }
+.tchip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--fg); font: 600 12.5px var(--body); }
+.tchip:hover { border-color: var(--accent); }
+.tchip .ti { color: var(--accent); }
+.tchip em { font-style: normal; font-weight: 500; color: var(--muted); }
+#home-now { height: 100%; display: flex; flex-direction: column; }
+#home-now[hidden] { display: none; }
+.nowgrid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr); gap: 10px; }
+.nowlist > [hidden] { display: none; }
+.nowcol { min-height: 0; display: flex; flex-direction: column; }
+.nowhead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.nowhead h3 { margin: 0 0 4px; font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.nowhead .lgo { padding: 0; }
+.results.nowlist { --columns: 1; --row: 64px; flex: 1; min-height: 0; overflow: hidden; }
+/* Phones: drop the heading and tiles, keep the strip to its headline, and show now as two columns of name-and-date rows */
+@media (max-width: 560px) {
+  #home h1, #home-kpis { display: none; }
+  .tchip { padding: 3px 8px; font-size: 11.5px; }
+  .results.nowlist { --row: 46px; gap: 6px; }
+  .nowlist .thumbnail, .nowlist .card-copy { display: none; }
+  .nowlist .result { padding: 5px 8px; }
+  .nowlist .card-title { display: block; white-space: nowrap; text-overflow: ellipsis; font-size: .88rem; }
+}
+
+/* ‹ › beside the type chips at the top; "On now", the view switch and "Near me" in Happening now */
+.fstrip { display: flex; align-items: flex-start; gap: 4px; }
+.fstrip .fb-l { flex: 1; min-width: 0; }
+.farrow { flex: 0 0 auto; width: 28px; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--accent); font: 700 17px/1 var(--body); }
+.farrow:hover { border-color: var(--accent); }
+.nowtop { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 4px; }
+.nowtop .hh { margin: 0; }
+.nowsub { font-size: 12px; color: var(--muted); }
+.nowmodes { display: flex; align-items: center; gap: 5px; margin-left: auto; }
+.nowmodes .tchip[aria-pressed="true"] { border-color: var(--accent); background: var(--tint); }
+.nowmodes .tchip { white-space: nowrap; }
+.nowlist .card-title { display: block; white-space: nowrap; text-overflow: ellipsis; }
+.nearfrom { min-width: 0; max-width: 140px; font: 600 12.5px var(--body); padding: 3px 6px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.onnow { color: #fff; background: var(--accent); border-radius: 4px; padding: 0 4px; font-weight: 700; }
+@media (max-width: 560px) { .nowmodes { margin-left: 0; } .nowsub { flex-basis: 100%; } }

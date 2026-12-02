@@ -1,10 +1,10 @@
-# Weekly data refresh: check every official link, cross-check conferences against Wikidata, and fetch openly licensed photos.
-# It commits catalog.json (new Wikidata ids, missing first years), data/refresh/report.json (issues to review), and data/photos.json with images/ only if they changed.
+# Twice-weekly data refresh: check every official link, cross-check conferences against Wikidata, and fetch openly licensed photos.
+# Then it brings the home page date and README counts up to date. It commits catalog.json (new Wikidata ids, missing first years), data/refresh/report.json (issues to review), and data/photos.json with images/ only if they changed.
 name: refresh
 on:
-  schedule: [{ cron: '23 4 * * 1' }]   # UTC, weekly on Monday
+  schedule: [{ cron: '23 4 * * 1,4' }]   # UTC, Monday and Thursday
   workflow_dispatch:
-permissions: { contents: write }
+permissions: { contents: write, issues: write }
 concurrency: { group: data-push-refresh, cancel-in-progress: false }
 jobs:
   refresh:
@@ -21,13 +21,27 @@ jobs:
         run: python3 -u tools/extractors/refresh/extract.py
       - name: Photos
         run: python3 tools/extractors/photos/extract.py
+      - name: Next edition dates
+        continue-on-error: true   # a Wikidata outage must not stop the rest of the refresh being saved
+        run: python3 tools/extractors/next/extract.py
+      - name: Home page
+        run: python3 tools/extractors/home/extract.py
       - name: Commit if the data changed
         run: |
-          if [ -z "$(git status --porcelain -- catalog.json data/refresh data/photos.json images)" ]; then echo "No changes"; exit 0; fi
+          if [ -z "$(git status --porcelain -- catalog.json data/refresh data/photos.json data/next.json images README.md)" ]; then echo "No changes"; exit 0; fi
           node --check app.js && node check-catalog.mjs
           git config user.name omshivaprakash
           git config user.email 115216+omshivaprakash@users.noreply.github.com
-          git add catalog.json data/refresh data/photos.json images
+          git add catalog.json data/refresh data/photos.json data/next.json images README.md
           git commit -m "Refresh conference data"
           for wait in 5 15 30 60; do git pull --rebase && git push && exit 0; sleep $wait; done
           exit 1
+      - name: Keep one open issue listing what needs a person
+        if: always()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          python3 tools/extractors/refresh/extract.py issue > issue.md
+          title="Data refresh: links and facts to review"
+          number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if grep -q '^Nothing to review' issue.md; then [ -n "$number" ] && gh issue close "$number" -c "The latest refresh found nothing to review."; exit 0; fi
+          if [ -n "$number" ]; then gh issue edit "$number" --body-file issue.md; else gh issue create --title "$title" --body-file issue.md; fi

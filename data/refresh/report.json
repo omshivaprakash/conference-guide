@@ -1,7 +1,7 @@
 {
- "checked": "2026-11-27",
+ "checked": "2026-12-02",
  "conferences": 159,
- "matched": 59,
+ "matched": 65,
  "unmatched": [
   "bts",
   "ntlf",
@@ -43,17 +43,13 @@
   "aisc",
   "iec",
   "ces",
-  "websummit",
   "sxsw",
   "reinvent",
   "kubecon",
-  "gitex",
-  "slush",
   "vivatech",
   "pyconus",
   "chi",
   "icse",
-  "aaai",
   "gtc",
   "usenixsec",
   "agu",
@@ -88,7 +84,6 @@
   "lcaw",
   "wwweek",
   "iucn",
-  "unga",
   "aspen",
   "aha-hist",
   "isa",
@@ -99,7 +94,6 @@
   "educause",
   "wise",
   "asugsv",
-  "iac",
   "spacesym",
   "electronica",
   "africatech"
@@ -214,9 +208,21 @@
    "status": 508
   },
   {
+   "id": "csi",
+   "issue": "link failed",
+   "url": "https://www.csi.org.in",
+   "status": 0
+  },
+  {
    "id": "defcon",
    "issue": "link failed",
    "url": "https://defcon.org",
+   "status": 0
+  },
+  {
+   "id": "icm",
+   "issue": "link failed",
+   "url": "https://www.mathunion.org",
    "status": 0
   },
   {
@@ -235,6 +241,12 @@
    "id": "isc",
    "issue": "link failed",
    "url": "https://sciencecongress.nic.in",
+   "status": 0
+  },
+  {
+   "id": "ntlf",
+   "issue": "link failed",
+   "url": "https://nasscom.in/ntlf",
    "status": 0
   },
   {
@@ -276,10 +288,22 @@
    "wikidata": 1987
   },
   {
+   "id": "gitex",
+   "issue": "since differs",
+   "ours": 1981,
+   "wikidata": 1996
+  },
+  {
    "id": "parisair",
    "issue": "since differs",
    "ours": 1909,
    "wikidata": 1908
+  },
+  {
+   "id": "unga",
+   "issue": "since differs",
+   "ours": 1946,
+   "wikidata": 1945
   },
   {
    "id": "wwdc",

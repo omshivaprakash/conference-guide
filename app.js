@@ -32,6 +32,19 @@ function options(select, values, defaultLabel) {
 }
 const normalize = value => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 const number = value => value.toLocaleString('en-IN');
+// "12–15 Mar 2027" from ISO days; the end is optional.
+function dateRange(start, end) {
+  const show = (iso, parts) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { timeZone: 'UTC', ...parts });
+  if (!end) return show(start, { day: 'numeric', month: 'short', year: 'numeric' });
+  const [a, b] = [start.slice(0, 7), end.slice(0, 7)];
+  return `${show(start, a === b ? { day: 'numeric' } : start.slice(0, 4) === end.slice(0, 4) ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' })}–${show(end, { day: 'numeric', month: 'short', year: 'numeric' })}`;
+}
+// Great-circle distance in km between two { lon, lat } points.
+function distanceKm(a, b) {
+  const rad = Math.PI / 180;
+  const h = Math.sin(((b.lat - a.lat) * rad) / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(((b.lon - a.lon) * rad) / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+}
 const initials = name => {
   const words = name.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   return (words.length > 1 ? words.slice(0, 2).map(part => part[0]).join('') : words[0].slice(0, 3)).toUpperCase();
@@ -72,10 +85,14 @@ async function start() {
   const results = byId('results');
   const response = await fetch('catalog.json');
   if (!response.ok) throw new Error('Catalogue unavailable');
-  const { streams, places, conferences } = await response.json();
+  const { streams, places, conferences, updated } = await response.json();
   // Editions (people, sessions, awards) and their openly licensed photos are separate files; the guide works without them.
   const optional = url => fetch(url).then(reply => (reply.ok ? reply.json() : null)).catch(() => null);
-  const [editionData, photoData] = await Promise.all([optional('data/editions.json'), optional('data/photos.json')]);
+  const [editionData, photoData, nextData] = await Promise.all([optional('data/editions.json'), optional('data/photos.json'), optional('data/next.json')]);
+  // Next edition where a date is known (data/next.json, refreshed twice a week); a date already over is ignored.
+  const today = new Date().toISOString().slice(0, 10);
+  const nextDates = Object.fromEntries(Object.entries(nextData?.next || {}).filter(([, event]) => (event.end || event.start) >= today));
+  const when = record => (nextDates[record.id] ? dateRange(nextDates[record.id].start, nextDates[record.id].end) : record.month);
   const { editions = [], people = {} } = editionData || {};
   const photos = photoData || { people: {}, editions: {} };
   const streamMap = new Map(streams.map(stream => [stream.id, stream]));
@@ -109,6 +126,12 @@ async function start() {
 
   const chips = ['', ...streamMap.keys()].map(id => button(id ? streamMap.get(id).name : 'All', 'fchip', () => go(id, id ? 'discover' : 'home')));
   byId('festival-strip').append(...chips);
+  // ‹ › step through the types in order (All, then each stream), wrapping round at the ends.
+  for (const [id, step] of [['type-previous', -1], ['type-next', 1]]) byId(id).addEventListener('click', () => {
+    const order = ['', ...streamMap.keys()];
+    const target = order[(order.indexOf(streamId) + step + order.length) % order.length];
+    go(target, target ? 'discover' : 'home');
+  });
 
   // Detail sheet
   function open(title, category) {
@@ -131,12 +154,15 @@ async function start() {
   function showConference(record) {
     open(record.name, streamNames(record).join(' · '));
     content.append(element('p', [place(record), `usually ${record.month}`, record.every, record.since && `since ${record.since}`].filter(Boolean).join(' · '), 'meta'));
+    const next = nextDates[record.id];
+    if (next) content.append(element('p', `Next edition: ${dateRange(next.start, next.end)}${next.place ? `, ${next.place}` : ''}`, 'meta'));
     if (record.org) content.append(element('p', `Organised by ${record.org}`, 'meta'));
     if (photos.logos?.[record.id]) content.append(figure({ alt: `${record.short} logo`, ...photos.logos[record.id] }, 'logo-photo'));
     content.append(element('p', record.desc));
     list('Links', [
       record.url ? source(record.url, 'Official website') : source(`https://duckduckgo.com/?q=${encodeURIComponent(record.name)}`, 'Search the web for its official site'),
-      /^Q\d+$/.test(record.wikidata || '') && source(`https://www.wikidata.org/wiki/${record.wikidata}`, 'Wikidata')
+      /^Q\d+$/.test(record.wikidata || '') && source(`https://www.wikidata.org/wiki/${record.wikidata}`, 'Wikidata'),
+      next && source(next.source, 'Source for the next dates')
     ].filter(Boolean));
     content.append(element('p', 'Dates and venues move. Check the official site before you plan travel or submit a paper.', 'meta'));
     for (const event of record.editions || []) showEdition(record, event);
@@ -214,9 +240,9 @@ async function start() {
     section('Editions, people and awards', `${editions.length} editions so far list who spoke, the main sessions and the awards given, each with its sources. Photos come from Wikimedia Commons under open licences and are credited where they appear.`);
     section('Logos', 'Logos come from Wikimedia Commons where it has one, otherwise from the conference’s own website. They belong to their owners, are shown only to identify each conference, and are credited where they appear.');
     section('Open data', 'The list is open data under ', ['https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0'], '. See ', [`${G}/blob/main/LICENSE-DATA.md`, 'the data licence'], ' and ', [`${G}/blob/main/CITATION.cff`, 'how to cite'], '. The code is MIT.');
-    section('Your privacy', 'No account, no tracking, no analytics and no cookies. Pages, data and fonts are served from this site. Conference sites open only when you tap them.');
+    section('Your privacy', 'No account, no tracking, no analytics and no cookies. Pages, data and fonts are served from this site. Conference sites open only when you tap them. “Near me” uses your location only inside your browser, and only after you allow it.');
     section('Use it as an app', 'Add it to your home screen from your browser’s menu, and it opens offline once you have visited.');
-    section('Corrections and additions', 'Missing a conference, or spotted a wrong month? ', [`${G}/issues/new`, 'Open an issue on GitHub'], ' and say what and where.');
+    section('Corrections and additions', 'Missing a conference, or spotted a wrong month? ', [`${G}/issues/new?template=suggest-event.yml`, 'Suggest an event on GitHub'], ' with the form, or open any issue to report a mistake.');
     content.append(about);
   }
   byId('open-about').addEventListener('click', showAbout);
@@ -232,7 +258,7 @@ async function start() {
     return () => {
       const card = button('', 'result', () => showConference(record));
       const copy = element('span', '', 'result-copy');
-      copy.append(element('span', [streamNames(record)[0], record.month, record.cadence, record.editions && `${record.editions.length} edition${record.editions.length > 1 ? 's' : ''}`].filter(Boolean).join(' · '), 'tag'), element('span', record.name, 'card-title'), element('span', [place(record), record.org].filter(Boolean).join(' · '), 'card-copy'));
+      copy.append(element('span', [streamNames(record)[0], when(record), record.cadence, record.editions && `${record.editions.length} edition${record.editions.length > 1 ? 's' : ''}`].filter(Boolean).join(' · '), 'tag'), element('span', record.name, 'card-title'), element('span', [place(record), record.org].filter(Boolean).join(' · '), 'card-copy'));
       const logo = photos.logos?.[record.id];
       const icon = element('span', logo ? '' : initials(record.short), logo ? 'thumbnail logo' : 'thumbnail');
       icon.setAttribute('aria-hidden', 'true');
@@ -284,6 +310,8 @@ async function start() {
 
   // Home
   function renderHome() {
+    // The catalogue date, kept current by the refresh and home workflows, so a visitor can see the data is fresh.
+    if (updated) byId('home-updated').textContent = `Updated ${new Date(updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}.`;
     const india = conferences.filter(record => record.region === 'India');
     const countries = new Set(conferences.map(record => record.country).filter(Boolean));
     kpis(byId('home-kpis'), [
@@ -294,31 +322,109 @@ async function start() {
       [streams.length, 'streams'],
       [conferences.filter(record => record.months.includes(new Date().getMonth())).length, `usually in ${MONTHS[new Date().getMonth()]}`]
     ]);
-    // Every home view is a tab, so nothing hides in a rotating strip and the page still never scrolls.
     const thisMonth = new Date().getMonth();
-    const upTo = `${MONTHS[thisMonth]} to ${MONTHS[(thisMonth + 2) % 12]}`;
-    const soon = [0, 1, 2].flatMap(step => conferences.filter(record => record.months[0] === (thisMonth + step) % 12));
+    // Known dates in the next three months first, by date; then conferences without a known date that usually meet then.
+    const limit = new Date(); limit.setMonth(limit.getMonth() + 3);
+    const dated = conferences.filter(record => nextDates[record.id]?.start <= limit.toISOString().slice(0, 10)).sort((a, b) => nextDates[a.id].start.localeCompare(nextDates[b.id].start));
+    const soon = [...dated, ...[0, 1, 2].flatMap(step => conferences.filter(record => !nextDates[record.id] && record.months[0] === (thisMonth + step) % 12))];
     const recent = conferences.filter(record => record.editions).sort((a, b) => b.editions[0].year - a.editions[0].year);
-    const roaming = conferences.filter(record => record.lon === undefined);
     const cadences = tally(conferences, record => [record.cadence]).filter(([name]) => name);
     const indiaStreams = tally(india, record => record.streams);
     const hosts = tally(conferences, record => (record.country ? [record.country] : []));
+    const conferenceRow = (record, text) => {
+      const row = element('span');
+      row.append(button(text || record.name, 'credit-link', () => showConference(record)), ` · ${record.city || record.country || 'rotates'} · ${when(record)}`);
+      return row;
+    };
+    const sheet = (title, category, rows) => () => { open(title, category); content.append(...rows()); };
+    // Every type of conference stays in view as one chip each, so nobody has to page to find them.
+    byId('home-types').replaceChildren(element('h2', `${streams.length} types of conference`, 'hh'), ...streams.map(stream => {
+      const chip = button('', 'tchip', () => go(stream.id, 'discover'));
+      chip.append(element('span', stream.icon, 'ti'), stream.name, element('em', number(conferences.filter(record => record.streams.includes(stream.id)).length)));
+      return chip;
+    }));
+    // Happening now: on today where next dates are known, otherwise usually held this month; India and international side by side.
+    const isNow = record => (nextDates[record.id] ? nextDates[record.id].start <= today : record.months.includes(thisMonth));
+    const nowRecords = conferences.filter(isNow).sort((a, b) => Boolean(nextDates[b.id]) - Boolean(nextDates[a.id]) || a.name.localeCompare(b.name));
+    // A card with a short prefix on its tag line, such as "On now" or a distance.
+    const card = (record, prefix) => {
+      const made = result(record)();
+      if (prefix) made.querySelector('.tag').prepend(element('b', prefix, 'onnow'), ' · ');
+      return made;
+    };
+    const onNow = record => Boolean(nextDates[record.id]) && nextDates[record.id].start <= today;
+    const nowColumn = (title, records, prefixOf = record => onNow(record) && 'On now') => {
+      const column = element('section', '', 'nowcol');
+      const head = element('div', '', 'nowhead');
+      head.append(element('h3', `${title} · ${records.length}`), button('See all ›', 'lgo', sheet(title, MONTHS[thisMonth], () => records.map(record => conferenceRow(record)))));
+      const cards = element('div', '', 'results nowlist');
+      cards.append(...(records.length ? records.map(record => card(record, prefixOf(record))) : [element('p', near || nowMode === 'world' ? 'Nothing here right now.' : 'Choose your location or a city above.', 'empty')]));
+      column.append(head, cards);
+      return column;
+    };
+    // Two views of the same place on screen: India and international side by side, or nearest to the visitor first.
+    const renderNow = () => {
+      const top = element('div', '', 'nowtop');
+      const dated = nowRecords.filter(onNow).length;
+      top.append(element('h2', `Happening now · ${MONTHS[thisMonth]}`, 'hh'), element('span', dated ? `${dated} on today, ${nowRecords.length - dated} usually this month` : `${nowRecords.length} usually this month`, 'nowsub'));
+      const modes = element('span', '', 'nowmodes');
+      for (const [mode, text] of [['world', 'India & world'], ['near', 'Near me']]) {
+        const pick = button(text, 'tchip', () => {
+          nowMode = mode;
+          if (mode === 'near' && !near) locate();
+          renderNow();
+        });
+        pick.setAttribute('aria-pressed', String(nowMode === mode));
+        modes.append(pick);
+      }
+      top.append(modes);
+      const grid = element('div', '', 'nowgrid');
+      if (nowMode === 'world') {
+        grid.append(nowColumn('In India', nowRecords.filter(record => record.region === 'India')), nowColumn('International', nowRecords.filter(record => record.region !== 'India')));
+      } else {
+        // Choose "My location" or any host city; conferences that move between countries have no place and are left out.
+        const from = element('select', '', 'nearfrom');
+        from.setAttribute('aria-label', 'Near where');
+        from.append(new Option('My location', ''), ...Object.keys(places).sort().map(city => new Option(city, city)));
+        from.value = near?.label && places[near.label] ? near.label : '';
+        from.addEventListener('change', () => {
+          if (from.value) near = { lon: places[from.value][0], lat: places[from.value][1], label: from.value };
+          else locate();
+          renderNow();
+        });
+        modes.append(from);
+        if (nearNote) top.append(element('span', nearNote, 'nowsub'));
+        const byDistance = records => (near ? records.filter(record => record.lat !== undefined).sort((x, y) => distanceKm(near, x) - distanceKm(near, y)) : []);
+        const away = record => (!record.city ? `Moves around ${record.country}` : distanceKm(near, record) < 25 ? `In ${record.city}` : `${number(Math.round(distanceKm(near, record)))} km`);
+        const later = soon.filter(record => !nowRecords.includes(record));
+        grid.append(nowColumn('Near you now', byDistance(nowRecords), away), nowColumn('Next 3 months', byDistance(later), away));
+      }
+      byId('home-now').replaceChildren(top, grid);
+      fitNow();
+    };
+    // The position stays in this browser; nothing is sent anywhere.
+    function locate() {
+      nearNote = 'Finding your location…';
+      if (!navigator.geolocation) { nearNote = 'This browser cannot share a location. Pick a city instead.'; return; }
+      navigator.geolocation.getCurrentPosition(position => {
+        near = { lon: position.coords.longitude, lat: position.coords.latitude, label: '' };
+        nearNote = '';
+        if (view === 'home') renderNow();
+      }, () => {
+        nearNote = 'Location is off. Pick a city instead.';
+        if (view === 'home') renderNow();
+      }, { maximumAge: 600000, timeout: 15000 });
+    }
+    // Every home view is a tab, so nothing hides in a rotating strip and the page still never scrolls; Happening now opens first.
+    const upTo = `${MONTHS[thisMonth]} to ${MONTHS[(thisMonth + 2) % 12]}`;
+    const roaming = conferences.filter(record => record.lon === undefined);
     const regionRows = tally(conferences, record => [record.region]);
     const barRows = rows => barList(rows).map(node => () => node);
-    const streamCard = stream => () => {
-      const records = conferences.filter(record => record.streams.includes(stream.id));
-      const card = button('', 'fcard', () => go(stream.id, 'discover'));
-      const copy = element('span');
-      const inIndia = records.filter(record => record.region === 'India').length;
-      copy.append(element('h3', stream.name), element('span', records.slice(0, 3).map(record => record.short).join(', '), 'd'), element('span', `${inIndia} in India · ${records.length - inIndia} worldwide`, 'r'));
-      card.append(element('span', stream.icon, 'thumbnail'), copy, element('span', String(records.length), 'badge'));
-      return card;
-    };
     homeViews = {
-      streams: { label: 'Streams', count: streams.length, grid: 'streams', note: 'Pick a stream to see its conferences, months and map.', items: () => streams.map(streamCard) },
+      now: { label: 'Happening now', count: nowRecords.length, render: renderNow },
       months: { label: 'By month', note: `Conferences by usual month; ${MONTHS[thisMonth]} is highlighted. Tap a bar for that month’s list.`, chart: () => [monthBars(conferences)] },
       map: { label: 'Map', count: countries.size, note: `${conferences.length - roaming.length} conferences in ${countries.size} countries. Tap a dot for what meets there.`, chart: () => [worldMap(points(conferences)), mapLegend(), button(`${roaming.length} move between countries ›`, 'hlink', () => showPlace('Move between countries', roaming))] },
-      soon: { label: 'Coming up', count: soon.length, note: `Starting ${upTo}.`, items: () => soon.map(result) },
+      soon: { label: 'Coming up', count: soon.length, note: `Starting ${upTo}, known dates first.`, items: () => soon.map(result) },
       editions: { label: 'Editions', count: recent.length, note: 'Editions that list people, talks, sessions and awards, newest first.', items: () => recent.map(result) },
       often: { label: 'How often', count: cadences.length, grid: 'vbars', note: 'How often they meet. Tap a row for that list.', items: () => barRows(cadences.map(([name, count]) => [name, count, () => listWith('', often, name)])) },
       india: { label: 'India by stream', count: india.length, grid: 'vbars', note: `${india.length} conferences held in India, by stream.`, items: () => barRows(indiaStreams.map(([id, count]) => [streamMap.get(id).name, count, () => listWith(id, where, 'India')])) },
@@ -333,6 +439,28 @@ async function start() {
     }), button('All conferences ›', 'pill', () => go('', 'list')));
     showHomeTab(homeTab);
   }
+  let homeViews = {};
+  let homeTab = 'now';
+  function showHomeTab(key) {
+    homeTab = key;
+    const item = homeViews[key];
+    for (const pill of byId('home-tabs').children) if (pill.dataset.tab) pill.setAttribute('aria-pressed', String(pill.dataset.tab === key));
+    const note = byId('home-note');
+    note.textContent = item.note || '';
+    note.hidden = !item.note;
+    const grid = byId('home-grid');
+    const chart = byId('home-chart');
+    byId('home-now').hidden = !item.render;
+    grid.hidden = !item.items;
+    chart.hidden = !item.chart;
+    byId('pager').hidden = !item.items;
+    if (item.render) item.render();
+    else if (item.chart) chart.replaceChildren(...item.chart());
+    else {
+      grid.className = `results ${item.grid || ''}`;
+      showPage(grid, item.items());
+    }
+  }
   function mapLegend() {
     const legend = element('p', '', 'legend');
     for (const [className, text] of [['', 'Fixed city'], ['wip', 'Moves between cities in a country']]) {
@@ -342,24 +470,19 @@ async function start() {
     }
     return legend;
   }
-  let homeViews = {};
-  let homeTab = 'streams';
-  function showHomeTab(key) {
-    homeTab = key;
-    const item = homeViews[key];
-    for (const pill of byId('home-tabs').children) if (pill.dataset.tab) pill.setAttribute('aria-pressed', String(pill.dataset.tab === key));
-    byId('home-note').textContent = item.note;
-    const grid = byId('festival-cards');
-    const chart = byId('home-chart');
-    grid.hidden = Boolean(item.chart);
-    chart.hidden = !item.chart;
-    byId('pager').hidden = Boolean(item.chart);
-    if (item.chart) chart.replaceChildren(...item.chart());
-    else {
-      grid.className = `results ${item.grid || ''}`;
-      showPage(grid, item.items());
+  let nowMode = 'world';
+  let near = null;
+  let nearNote = '';
+
+  // Show only the cards that fit whole in each "Happening now" column; "See all" lists the rest.
+  function fitNow() {
+    for (const list of document.querySelectorAll('.nowlist')) {
+      for (const card of list.children) card.hidden = false;
+      const bottom = list.getBoundingClientRect().bottom;
+      for (const card of list.children) card.hidden = card.getBoundingClientRect().bottom > bottom + 1;
     }
   }
+  new ResizeObserver(fitNow).observe(byId('home-now'));
 
   // Discover: one stream
   function renderDiscover(stream) {
@@ -504,6 +627,7 @@ async function start() {
   function render() {
     const selected = streamMap.get(streamId);
     chips.forEach((chip, index) => chip.setAttribute('aria-pressed', String((streams[index - 1]?.id || '') === streamId)));
+    chips.find(chip => chip.getAttribute('aria-pressed') === 'true')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     const tabs = selected ? streamTabs : view === 'home' ? {} : allTabs;
     byId('tabs').replaceChildren(...Object.entries(tabs).map(([key, text]) => {
       const link = element('a', text);
@@ -566,7 +690,7 @@ async function start() {
       if (target === grid && target.offsetParent) paginate();
     }
   });
-  for (const target of [results, byId('festival-cards'), byId('d-shelf')]) resized.observe(target);
+  for (const target of [results, byId('home-grid'), byId('d-shelf')]) resized.observe(target);
 
   window.addEventListener('popstate', () => {
     readLocation();
@@ -580,4 +704,4 @@ if (typeof document !== 'undefined') start().catch(error => {
   document.querySelector('.app').append(element('p', 'The catalogue could not load. Refresh to try again.', 'empty'));
 });
 if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
-if (typeof module !== 'undefined') module.exports = { monthsOf, cadenceOf };
+if (typeof module !== 'undefined') module.exports = { monthsOf, cadenceOf, distanceKm };
