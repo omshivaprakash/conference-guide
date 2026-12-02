@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 const { streams, places, conferences } = JSON.parse(readFileSync(new URL('./catalog.json', import.meta.url)));
-const { monthsOf, cadenceOf } = createRequire(import.meta.url)('./app.js');
+const { monthsOf, cadenceOf, distanceKm } = createRequire(import.meta.url)('./app.js');
 const MONTH = /January|February|March|April|May|June|July|August|September|October|November|December/;
 const REGIONS = new Set(['India', 'Asia', 'Europe', 'North America', 'Latin America', 'Africa', 'Middle East', 'Oceania', 'Worldwide']);
 const streamIds = new Set(streams.map(stream => stream.id));
@@ -53,3 +53,5 @@ assert.equal(cadenceOf('Every two to three years (2024, then 2027)'), 'Irregular
 assert.equal(cadenceOf('Annual until 2023, on hold since'), 'On hold');
 assert.equal(cadenceOf('Every four years'), 'Every four years');
 console.log(`Validated ${conferences.length} conferences (${conferences.filter(record => record.region === 'India').length} in India) across ${streams.length} streams, and ${editions.length} editions naming ${Object.keys(people).length} people.`);
+// distanceKm: Bengaluru to Mumbai is about 845 km
+assert.ok(Math.abs(distanceKm({ lon: 77.59, lat: 12.97 }, { lon: 72.88, lat: 19.08 }) - 845) < 15);

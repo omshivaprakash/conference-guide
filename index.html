@@ -26,7 +26,7 @@
     <span class="bt">Conferences in India and the world, by stream</span>
     <span class="bb"><button type="button" class="fsearch" id="open-search">Search</button><button type="button" class="fsearch" id="open-explore">Map</button><button type="button" class="fsearch" id="open-about">About</button><a class="fsearch" href="https://github.com/omshivaprakash/conference-guide/issues/new?template=suggest-event.yml" target="_blank" rel="noopener" title="Suggest an event (opens a GitHub issue)">Suggest</a></span>
   </div>
-  <div class="fb-l" id="festival-strip" role="group" aria-label="Choose a stream"></div>
+  <div class="fstrip"><button type="button" class="farrow" id="type-previous" aria-label="Previous type of conference">‹</button><div class="fb-l" id="festival-strip" role="group" aria-label="Choose a stream"></div><button type="button" class="farrow" id="type-next" aria-label="Next type of conference">›</button></div>
   <nav class="tabs" id="tabs" aria-label="Guide sections"></nav>
 </header>
 
@@ -37,8 +37,8 @@
   </div>
   <div class="kpis" id="home-kpis"></div>
   <div class="lins" id="home-insight" hidden></div>
-  <h2 class="visually-hidden">Streams</h2>
-  <div class="body"><div class="results streams" id="festival-cards"></div></div>
+  <div class="types" id="home-types" role="group" aria-label="Types of conference"></div>
+  <div class="body" id="home-now"></div>
 </main>
 
 <main class="view" id="discover" hidden>
