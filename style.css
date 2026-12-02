@@ -289,3 +289,19 @@ dialog h4 { margin: 10px 0 2px; font-size: 13px; font-weight: 700; }
   .nowlist .result { padding: 5px 8px; }
   .nowlist .card-title { display: block; white-space: nowrap; text-overflow: ellipsis; font-size: .88rem; }
 }
+
+/* ‹ › beside the type chips at the top; "On now", the view switch and "Near me" in Happening now */
+.fstrip { display: flex; align-items: flex-start; gap: 4px; }
+.fstrip .fb-l { flex: 1; min-width: 0; }
+.farrow { flex: 0 0 auto; width: 28px; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--accent); font: 700 17px/1 var(--body); }
+.farrow:hover { border-color: var(--accent); }
+.nowtop { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 4px; }
+.nowtop .hh { margin: 0; }
+.nowsub { font-size: 12px; color: var(--muted); }
+.nowmodes { display: flex; align-items: center; gap: 5px; margin-left: auto; }
+.nowmodes .tchip[aria-pressed="true"] { border-color: var(--accent); background: var(--tint); }
+.nowmodes .tchip { white-space: nowrap; }
+.nowlist .card-title { display: block; white-space: nowrap; text-overflow: ellipsis; }
+.nearfrom { min-width: 0; max-width: 140px; font: 600 12.5px var(--body); padding: 3px 6px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.onnow { color: #fff; background: var(--accent); border-radius: 4px; padding: 0 4px; font-weight: 700; }
+@media (max-width: 560px) { .nowmodes { margin-left: 0; } .nowsub { flex-basis: 100%; } }
