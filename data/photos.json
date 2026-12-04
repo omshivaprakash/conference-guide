@@ -465,6 +465,13 @@
    "licenseUrl": null,
    "source": "https://commons.wikimedia.org/wiki/File:Mobile_World_Congress_logo_(2019-present).svg"
   },
+  "websummit": {
+   "src": "images/logos/websummit.png",
+   "credit": "Gabrielkarasekgageiro",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Web_Summit_logo.svg"
+  },
   "sxsw": {
    "src": "images/logos/sxsw.png",
    "credit": "SXSW, official website",

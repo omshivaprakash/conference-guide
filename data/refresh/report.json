@@ -1,7 +1,7 @@
 {
- "checked": "2026-12-02",
+ "checked": "2026-12-04",
  "conferences": 159,
- "matched": 65,
+ "matched": 66,
  "unmatched": [
   "bts",
   "ntlf",
@@ -43,7 +43,6 @@
   "aisc",
   "iec",
   "ces",
-  "sxsw",
   "reinvent",
   "kubecon",
   "vivatech",
@@ -208,21 +207,9 @@
    "status": 508
   },
   {
-   "id": "csi",
-   "issue": "link failed",
-   "url": "https://www.csi.org.in",
-   "status": 0
-  },
-  {
    "id": "defcon",
    "issue": "link failed",
    "url": "https://defcon.org",
-   "status": 0
-  },
-  {
-   "id": "icm",
-   "issue": "link failed",
-   "url": "https://www.mathunion.org",
    "status": 0
   },
   {
@@ -244,9 +231,9 @@
    "status": 0
   },
   {
-   "id": "ntlf",
+   "id": "offf",
    "issue": "link failed",
-   "url": "https://nasscom.in/ntlf",
+   "url": "https://offf.barcelona",
    "status": 0
   },
   {

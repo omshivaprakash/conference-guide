@@ -1,6 +1,6 @@
 {
  "about": "Conference Guide catalogue. Hand-listed recurring conferences in India and worldwide. Months are the usual month and can move; the official site is the final word. Fields are described in README.md.",
- "updated": "2026-12-02",
+ "updated": "2026-12-04",
  "streams": [
   {
    "id": "tech",
@@ -333,7 +333,7 @@
 {"id": "ces", "name": "CES", "short": "CES", "streams": ["tech", "business"], "city": "Las Vegas", "country": "United States", "region": "North America", "month": "January", "every": "Annual", "since": 1967, "org": "Consumer Technology Association", "url": "https://www.ces.tech", "desc": "The world's largest consumer technology show, where gadgets and chips for the year are unveiled."},
 {"id": "mwc", "name": "MWC Barcelona", "short": "MWC", "streams": ["tech"], "city": "Barcelona", "country": "Spain", "region": "Europe", "month": "February to March", "every": "Annual", "since": 1987, "org": "GSMA", "url": "https://www.mwcbarcelona.com", "desc": "The mobile and telecom industry's main annual show.", "wikidata": "Q795924"},
 {"id": "websummit", "name": "Web Summit", "short": "Web Summit", "streams": ["tech", "business"], "city": "Lisbon", "country": "Portugal", "region": "Europe", "month": "November", "every": "Annual", "since": 2009, "org": "Web Summit", "url": "https://websummit.com", "desc": "Huge tech and startup conference with founders, investors and policymakers.", "wikidata": "Q16967344"},
-{"id": "sxsw", "name": "SXSW", "short": "SXSW", "streams": ["tech", "design", "business"], "city": "Austin", "country": "United States", "region": "North America", "month": "March", "every": "Annual", "since": 1987, "org": "SXSW", "url": "https://www.sxsw.com", "desc": "Festival and conference where technology, film, music and culture overlap."},
+{"id": "sxsw", "name": "SXSW", "short": "SXSW", "streams": ["tech", "design", "business"], "city": "Austin", "country": "United States", "region": "North America", "month": "March", "every": "Annual", "since": 1987, "org": "SXSW", "url": "https://www.sxsw.com", "desc": "Festival and conference where technology, film, music and culture overlap.", "wikidata": "Q959755"},
 {"id": "gio", "name": "Google I/O", "short": "I/O", "streams": ["tech", "ai"], "city": "Mountain View", "country": "United States", "region": "North America", "month": "May", "every": "Annual", "since": 2008, "org": "Google", "url": "https://io.google", "desc": "Google's developer conference, with Android, web and AI announcements.", "wikidata": "Q668984"},
 {"id": "wwdc", "name": "Apple Worldwide Developers Conference", "short": "WWDC", "streams": ["tech"], "city": "Cupertino", "country": "United States", "region": "North America", "month": "June", "every": "Annual", "since": 1987, "org": "Apple", "url": "https://developer.apple.com/wwdc", "desc": "Apple's developer conference, where the next versions of its operating systems are shown.", "wikidata": "Q824504"},
 {"id": "build", "name": "Microsoft Build", "short": "Build", "streams": ["tech", "ai"], "city": "San Francisco", "country": "United States", "region": "North America", "month": "May to June", "every": "Annual; Seattle until 2025, San Francisco from 2026", "since": 2011, "org": "Microsoft", "url": "https://build.microsoft.com", "desc": "Microsoft's developer conference on Windows, Azure and AI tools.", "wikidata": "Q4836792"},
