@@ -38,7 +38,7 @@ Links are shareable: `?s=medicine` opens a stream and `#list` or `#map` opens a 
 
 ## What is covered
 
-**185 recurring conferences, 51 of them in India, across 15 streams:** Technology · AI and data · Cybersecurity · Science · Medicine and health · Business and startups · Design · Climate and energy · Policy and society · Humanities and social sciences · Education · Engineering and space · Digital archiving and heritage · Hackathons · Open source. A conference can belong to more than one stream.
+**188 recurring conferences, 52 of them in India, across 16 streams:** Technology · AI and data · Cybersecurity · Science · Medicine and health · Business and startups · Design · Climate and energy · Policy and society · Humanities and social sciences · Education · Engineering and space · Digital archiving and heritage · Hackathons · Open source · Government. A conference can belong to more than one stream.
 
 **12 notable editions so far list who spoke, the main sessions and the awards**, each with its sources: NeurIPS 2024, ICM 2022 (Fields Medals), Munich Security Conference 2025, Davos 2025, COP29, Raisina Dialogue 2025, India Mobile Congress 2024, Aero India 2025, PyCon India 2024, IAC 2024, CES 2025 and WWDC 2025. More are added edition by edition.
 
