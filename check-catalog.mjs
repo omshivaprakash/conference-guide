@@ -52,6 +52,7 @@ assert.equal(cadenceOf('Every year or two (annual since 2024)'), 'Annual');
 assert.equal(cadenceOf('Every two to three years (2024, then 2027)'), 'Irregular');
 assert.equal(cadenceOf('Annual until 2023, on hold since'), 'On hold');
 assert.equal(cadenceOf('Every four years'), 'Every four years');
+assert.equal(cadenceOf('Irregular, host city changes'), 'Irregular');
 console.log(`Validated ${conferences.length} conferences (${conferences.filter(record => record.region === 'India').length} in India) across ${streams.length} streams, and ${editions.length} editions naming ${Object.keys(people).length} people.`);
 // distanceKm: Bengaluru to Mumbai is about 845 km
 assert.ok(Math.abs(distanceKm({ lon: 77.59, lat: 12.97 }, { lon: 72.88, lat: 19.08 }) - 845) < 15);

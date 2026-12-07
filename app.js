@@ -65,7 +65,7 @@ function cadenceOf(every) {
   if (/on hold/i.test(every)) return 'On hold';
   if (/several a year/i.test(every)) return 'Several a year';
   if (/^annual|annual since/i.test(every)) return 'Annual';
-  if (/two to three|year or two/i.test(every)) return 'Irregular';
+  if (/two to three|year or two|irregular/i.test(every)) return 'Irregular';
   const found = /every (two|three|four) years/i.exec(every);
   return found ? `Every ${found[1].toLowerCase()} years` : null;
 }
