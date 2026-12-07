@@ -78,6 +78,8 @@ const tally = (records, keysOf) => {
 async function start() {
   const search = byId('search');
   const where = byId('where');
+  const state = byId('state');
+  const city = byId('city');
   const month = byId('month');
   const often = byId('often');
   const detail = byId('detail');
@@ -85,7 +87,7 @@ async function start() {
   const results = byId('results');
   const response = await fetch('catalog.json');
   if (!response.ok) throw new Error('Catalogue unavailable');
-  const { streams, places, conferences, updated } = await response.json();
+  const { streams, places, states = {}, conferences, updated } = await response.json();
   // Editions (people, sessions, awards) and their openly licensed photos are separate files; the guide works without them.
   const optional = url => fetch(url).then(reply => (reply.ok ? reply.json() : null)).catch(() => null);
   const [editionData, photoData, nextData] = await Promise.all([optional('data/editions.json'), optional('data/photos.json'), optional('data/next.json')]);
@@ -110,13 +112,15 @@ async function start() {
   for (const record of conferences) {
     record.cadence = cadenceOf(record.every);
     record.months = monthsOf(record.month);
+    record.state = states[record.city];
     // Rotating conferences sit at their country's centre on the map, or off the map when they move between countries.
     const point = record.city ? places[record.city] : POS[record.country];
     if (point) [record.lon, record.lat] = point;
   }
-  const place = record => record.city ? `${record.city}, ${record.country}` : record.country ? `${record.country}, city changes` : 'Host country changes';
+  const place = record => record.city ? [record.city, record.state !== record.city && record.state, record.country].filter(Boolean).join(', ') : record.country ? `${record.country}, city changes` : 'Host country changes';
   const streamNames = record => record.streams.map(id => streamMap.get(id).name);
   const inStream = () => conferences.filter(record => !streamId || record.streams.includes(streamId));
+  const filters = [search, where, state, city, month, often];
   const previous = byId('previous');
   const next = byId('next');
   let items = [];
@@ -428,7 +432,7 @@ async function start() {
       editions: { label: 'Editions', count: recent.length, note: 'Editions that list people, talks, sessions and awards, newest first.', items: () => recent.map(result) },
       often: { label: 'How often', count: cadences.length, grid: 'vbars', note: 'How often they meet. Tap a row for that list.', items: () => barRows(cadences.map(([name, count]) => [name, count, () => listWith('', often, name)])) },
       india: { label: 'India by stream', count: india.length, grid: 'vbars', note: `${india.length} conferences held in India, by stream.`, items: () => barRows(indiaStreams.map(([id, count]) => [streamMap.get(id).name, count, () => listWith(id, where, 'India')])) },
-      countries: { label: 'Host countries', count: hosts.length, grid: 'vbars', note: 'Host countries, by number of conferences. Tap a row for that list.', items: () => barRows(hosts.map(([name, count]) => [name, count, () => listWith('', search, name)])) },
+      countries: { label: 'Host countries', count: hosts.length, grid: 'vbars', note: 'Host countries, by number of conferences. Tap a row for that list.', items: () => barRows(hosts.map(([name, count]) => [name, count, () => listWith('', where, name)])) },
       regions: { label: 'Regions', count: regionRows.length, grid: 'vbars', note: 'Where they meet, by region. Worldwide ones move between countries.', items: () => barRows(regionRows.map(([name, count]) => [name, count, () => listWith('', where, name)])) }
     };
     byId('home-tabs').replaceChildren(...Object.entries(homeViews).map(([key, item]) => {
@@ -562,18 +566,32 @@ async function start() {
 
   // Conferences list
   const regions = [...new Set(conferences.map(record => record.region))].filter(region => region !== 'India').sort();
-  options(where, [['India', 'India'], ['Outside India', 'Outside India'], ...regions.map(region => [region, `· ${region}`])], 'Anywhere');
+  const sorted = values => [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  const group = (label, values) => {
+    const optgroup = document.createElement('optgroup');
+    optgroup.label = label;
+    optgroup.append(...values.map(([value, text]) => new Option(text, value)));
+    return optgroup;
+  };
+  // One "Where" list: India or not, a region, or a country; state and city below narrow to the places it holds.
+  where.replaceChildren(new Option('Anywhere', ''), group('Regions', [['India', 'India'], ['Outside India', 'Outside India'], ...regions.map(region => [region, region])]), group('Countries', sorted(conferences.map(record => record.country)).map(name => [name, name])));
+  const inWhere = record => !where.value || whereOf(record) === where.value || record.region === where.value || record.country === where.value;
   options(month, MONTHS.map(name => [name, name]), 'Any month');
   options(often, CADENCES.filter(name => conferences.some(record => record.cadence === name)).map(name => [name, name]), 'How often');
   function renderList() {
     const query = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
     const match = values => query.every(term => normalize(values.flat().filter(Boolean).join(' ')).includes(term));
     const monthIndex = MONTHS.indexOf(month.value);
-    items = inStream()
-      .filter(record => !where.value || whereOf(record) === where.value || record.region === where.value)
+    const here = inStream().filter(inWhere);
+    options(state, sorted(here.map(record => record.state)).map(name => [name, name]), 'Any state');
+    options(city, sorted(here.filter(record => !state.value || record.state === state.value).map(record => record.city)).map(name => [name, name]), 'Any city');
+    for (const select of [state, city]) select.parentElement.hidden = select.options.length < 2;
+    items = here
+      .filter(record => !state.value || record.state === state.value)
+      .filter(record => !city.value || record.city === city.value)
       .filter(record => monthIndex < 0 || record.months.includes(monthIndex))
       .filter(record => !often.value || record.cadence === often.value)
-      .filter(record => match([record.name, record.short, record.city, record.country, record.region, record.org, record.month, record.every, record.desc, streamNames(record), (record.editions || []).map(event => [event.theme, namesIn(event), event.sessions.map(item => item.title), event.awards.map(item => [item.award, item.work])])]))
+      .filter(record => match([record.name, record.short, record.city, record.state, record.country, record.region, record.org, record.month, record.every, record.desc, streamNames(record), (record.editions || []).map(event => [event.theme, namesIn(event), event.sessions.map(item => item.title), event.awards.map(item => [item.award, item.work])])]))
       .sort((a, b) => (a.months[0] ?? 12) - (b.months[0] ?? 12) || a.name.localeCompare(b.name))
       .map(result);
     showPage(results, items);
@@ -607,7 +625,7 @@ async function start() {
   // Routing: ?s=<stream> picks the stream, #<tab> picks the view.
   function go(id, nextView, resetFilters = true) {
     if (detail.open) detail.close();
-    if (resetFilters) for (const input of [search, where, month, often]) input.value = '';
+    if (resetFilters) for (const input of filters) input.value = '';
     streamId = id;
     view = nextView;
     const url = new URL(location.href);
@@ -652,9 +670,9 @@ async function start() {
     document.title = selected ? `${selected.name} · Conference Guide` : 'Conference Guide';
   }
 
-  for (const input of [search, where, month, often]) input.addEventListener('input', renderList);
+  for (const input of filters) input.addEventListener('input', renderList);
   byId('reset').addEventListener('click', () => {
-    for (const input of [search, where, month, often]) input.value = '';
+    for (const input of filters) input.value = '';
     renderList();
   });
   for (const [control, step] of [[previous, -1], [next, 1]]) {

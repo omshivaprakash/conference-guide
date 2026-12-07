@@ -27,7 +27,7 @@ Every field has its big annual meetings, but finding them means knowing the acro
 |---|---|
 | See every stream, the world map and what is coming up | **Home** (the **All** chip) |
 | Open a stream: its conferences, India first, and a month-by-month chart | Stream chip, **Discover** tab |
-| Search by name, city, organiser, topic, speaker or award; filter by India, region, month or how often it meets | **Conferences** tab (or **Search**) |
+| Search by name, city, organiser, topic, speaker or award; filter by region, country, state, city, month or how often it meets | **Conferences** tab (or **Search**) |
 | See where a stream's conferences meet | **Map** tab |
 | Open a conference: usual month, place, organiser, how often, official site, and for notable editions the speakers, sessions, panels and awards | Tap any conference |
 | See everything a person did across conferences, with a credited photo | Tap a name |
@@ -74,6 +74,7 @@ A website made of plain files: `index.html`, `app.js`, `style.css`, the map outl
 
 - `streams`: `id`, `name` and a text `icon` for each stream.
 - `places`: city name → `[longitude, latitude]`, used for the map.
+- `states`: city name → state or province, for the State filter and search. A new city should get one where its country has states.
 - `conferences`, one per line:
 
 | Field | Meaning |
@@ -132,7 +133,7 @@ The home page works out its counts, "happening now" (in India and international,
 
 To suggest one without editing files, [open the "Suggest an event" form](https://github.com/omshivaprakash/conference-guide/issues/new?template=suggest-event.yml).
 
-Add one line to `conferences` in `catalog.json`. If its city is new, add the city to `places`. If its `every` text is new, check that `cadenceOf` in `app.js` reads it (the check will tell you). Run `node check-catalog.mjs` and open a pull request. To add an edition, append a record to `data/editions.json` the same way.
+Add one line to `conferences` in `catalog.json`. If its city is new, add the city to `places` and its state to `states`. If its `every` text is new, check that `cadenceOf` in `app.js` reads it (the check will tell you). Run `node check-catalog.mjs` and open a pull request. To add an edition, append a record to `data/editions.json` the same way.
 
 ---
 
