@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
-const { streams, places, conferences } = JSON.parse(readFileSync(new URL('./catalog.json', import.meta.url)));
+const { streams, places, states, conferences } = JSON.parse(readFileSync(new URL('./catalog.json', import.meta.url)));
 const { monthsOf, cadenceOf, distanceKm } = createRequire(import.meta.url)('./app.js');
 const MONTH = /January|February|March|April|May|June|July|August|September|October|November|December/;
 const REGIONS = new Set(['India', 'Asia', 'Europe', 'North America', 'Latin America', 'Africa', 'Middle East', 'Oceania', 'Worldwide']);
@@ -40,6 +40,7 @@ for (const event of editions) {
 }
 for (const [name, person] of Object.entries(people)) assert.ok(!person.wiki || !/\s|^https?:/.test(person.wiki), `${name}: wiki is an English Wikipedia title with underscores`);
 for (const [city, [lon, lat]] of Object.entries(places)) assert.ok(Math.abs(lat) <= 90 && Math.abs(lon) <= 180, `${city} coordinates`);
+for (const city of Object.keys(states)) assert.ok(places[city], `states: ${city} is not in places`);
 for (const stream of streams) assert.ok(conferences.some(record => record.streams.includes(stream.id)), `stream ${stream.id} is empty`);
 // monthsOf: ranges, wrap-around and lists
 assert.deepEqual(monthsOf('August to October'), [7, 8, 9]);
