@@ -380,7 +380,14 @@
   "Abu Dhabi": "Abu Dhabi",
   "Riyadh": "Riyadh Province",
   "Cape Town": "Western Cape",
-  "Nairobi": "Nairobi County"
+  "Nairobi": "Nairobi County",
+  "Kozhikode": "Kerala",
+  "Espoo": "Uusimaa",
+  "Waterloo": "Ontario",
+  "Cambridge, Massachusetts": "Massachusetts",
+  "Stanford": "California",
+  "Raleigh": "North Carolina",
+  "Pasadena": "California"
  },
 "conferences": [
 {"id": "bts", "name": "Bengaluru Tech Summit", "short": "BTS", "streams": ["tech", "business"], "city": "Bengaluru", "country": "India", "region": "India", "month": "November", "every": "Annual", "since": 1998, "org": "Government of Karnataka", "url": "https://www.bengalurutechsummit.com", "desc": "Karnataka's flagship technology event, covering IT, deep tech, biotech and startups, with an expo and policy sessions."},
