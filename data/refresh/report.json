@@ -1,7 +1,7 @@
 {
- "checked": "2026-12-04",
- "conferences": 159,
- "matched": 66,
+ "checked": "2026-12-07",
+ "conferences": 185,
+ "matched": 74,
  "unmatched": [
   "bts",
   "ntlf",
@@ -42,6 +42,12 @@
   "iea",
   "aisc",
   "iec",
+  "fprwi",
+  "sih",
+  "ethindia",
+  "osi",
+  "ossindia",
+  "fossmeet",
   "ces",
   "reinvent",
   "kubecon",
@@ -95,7 +101,19 @@
   "asugsv",
   "spacesym",
   "electronica",
-  "africatech"
+  "africatech",
+  "iipcwac",
+  "saa",
+  "ica",
+  "wlic",
+  "openrepo",
+  "wikimania",
+  "junction",
+  "hackthenorth",
+  "hackmit",
+  "treehacks",
+  "fossasia",
+  "ato"
  ],
  "issues": [
   {
@@ -153,6 +171,12 @@
    "status": 403
   },
   {
+   "id": "fossmeet",
+   "issue": "link blocks robots",
+   "url": "https://fossmeet.net",
+   "status": 403
+  },
+  {
    "id": "iasmeet",
    "issue": "link blocks robots",
    "url": "https://www.ias.ac.in",
@@ -177,21 +201,27 @@
    "status": 403
   },
   {
+   "id": "sih",
+   "issue": "link blocks robots",
+   "url": "https://sih.gov.in",
+   "status": 403
+  },
+  {
    "id": "vivatech",
    "issue": "link blocks robots",
    "url": "https://vivatechnology.com",
    "status": 403
   },
   {
-   "id": "wef",
-   "issue": "link blocks robots",
-   "url": "https://www.weforum.org",
-   "status": 403
-  },
-  {
    "id": "whx",
    "issue": "link blocks robots",
    "url": "https://www.worldhealthexpo.com",
+   "status": 403
+  },
+  {
+   "id": "wlic",
+   "issue": "link blocks robots",
+   "url": "https://www.ifla.org",
    "status": 403
   },
   {
@@ -231,9 +261,9 @@
    "status": 0
   },
   {
-   "id": "offf",
+   "id": "spaceapps",
    "issue": "link failed",
-   "url": "https://offf.barcelona",
+   "url": "https://www.spaceappschallenge.org",
    "status": 0
   },
   {

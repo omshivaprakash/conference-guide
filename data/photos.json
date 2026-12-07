@@ -452,6 +452,24 @@
    "license": "Logo of its owner, shown to identify the conference",
    "source": "https://www.ieindia.org"
   },
+  "fprwi": {
+   "src": "images/logos/fprwi.png",
+   "credit": "Film Preservation and Restoration Workshop India, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://filmheritagefoundation.co.in"
+  },
+  "wci": {
+   "src": "images/logos/wci.ico",
+   "credit": "WikiConference India, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://meta.wikimedia.org/wiki/WikiConference_India"
+  },
+  "ossindia": {
+   "src": "images/logos/ossindia.png",
+   "credit": "Open Source Summit India, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://events.linuxfoundation.org/open-source-summit-india/"
+  },
   "ces": {
    "src": "images/logos/ces.png",
    "credit": "CES, official website",
@@ -707,6 +725,12 @@
    "credit": "BIO International Convention, official website",
    "license": "Logo of its owner, shown to identify the conference",
    "source": "https://www.bio.org"
+  },
+  "wef": {
+   "src": "images/logos/wef.ico",
+   "credit": "World Economic Forum Annual Meeting, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://www.weforum.org"
   },
   "sff": {
    "src": "images/logos/sff.png",
@@ -1004,6 +1028,91 @@
    "credit": "electronica, official website",
    "license": "Logo of its owner, shown to identify the conference",
    "source": "https://electronica.de"
+  },
+  "iipcwac": {
+   "src": "images/logos/iipcwac.png",
+   "credit": "IIPC Web Archiving Conference, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://netpreserve.org"
+  },
+  "saa": {
+   "src": "images/logos/saa.ico",
+   "credit": "ARCHIVES*RECORDS, the Society of American Archivists Annual Meeting, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://www2.archivists.org"
+  },
+  "ica": {
+   "src": "images/logos/ica.png",
+   "credit": "International Council on Archives Conference and Congress, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://www.ica.org"
+  },
+  "wikimania": {
+   "src": "images/logos/wikimania.ico",
+   "credit": "Wikimania, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://wikimania.wikimedia.org"
+  },
+  "spaceapps": {
+   "src": "images/logos/spaceapps.png",
+   "credit": "NASA/Caley A. Burke",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Space_Apps_Logo_White.png"
+  },
+  "hacktoberfest": {
+   "src": "images/logos/hacktoberfest.png",
+   "credit": "Hacktoberfest, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://hacktoberfest.com"
+  },
+  "wmhack": {
+   "src": "images/logos/wmhack.png",
+   "credit": "Wikimedia Hackathon, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://www.mediawiki.org/wiki/Hackathons"
+  },
+  "junction": {
+   "src": "images/logos/junction.ico",
+   "credit": "Junction, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://www.hackjunction.com"
+  },
+  "hackthenorth": {
+   "src": "images/logos/hackthenorth.png",
+   "credit": "Hack the North, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://hackthenorth.com"
+  },
+  "hackmit": {
+   "src": "images/logos/hackmit.svg",
+   "credit": "HackMIT, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://hackmit.org"
+  },
+  "treehacks": {
+   "src": "images/logos/treehacks.png",
+   "credit": "TreeHacks, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://www.treehacks.com"
+  },
+  "oss": {
+   "src": "images/logos/oss.png",
+   "credit": "Open Source Summit, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://events.linuxfoundation.org"
+  },
+  "ato": {
+   "src": "images/logos/ato.png",
+   "credit": "All Things Open, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://allthingsopen.org"
+  },
+  "scale": {
+   "src": "images/logos/scale.png",
+   "credit": "Southern California Linux Expo, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://www.socallinuxexpo.org"
   }
  }
 }

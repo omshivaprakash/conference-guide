@@ -1,6 +1,6 @@
 {
  "about": "Next edition of each conference where a date is known: from Wikidata (CC0), or added by hand with its source. Rewritten by tools/extractors/next/extract.py.",
- "checked": "2026-12-04",
+ "checked": "2026-12-07",
  "next": {
   "ccc": {
    "start": "2026-12-27",
@@ -15,6 +15,13 @@
    "name": "",
    "place": "Moscone Center",
    "source": "https://www.wikidata.org/entity/Q142363111"
+  },
+  "neurips": {
+   "start": "2026-12-06",
+   "end": "2026-12-12",
+   "name": "",
+   "place": "Sydney",
+   "source": "https://www.wikidata.org/entity/Q142266960"
   }
  }
 }
