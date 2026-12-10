@@ -1,6 +1,6 @@
 {
  "about": "Next edition of each conference where a date is known: from Wikidata (CC0), or added by hand with its source. Rewritten by tools/extractors/next/extract.py.",
- "checked": "2026-12-07",
+ "checked": "2026-12-10",
  "next": {
   "ccc": {
    "start": "2026-12-27",
@@ -9,18 +9,10 @@
    "place": "Hamburg Messe",
    "source": "https://www.wikidata.org/entity/Q141455450"
   },
-  "iclr": {
-   "start": "2027-04-26",
-   "end": "2027-04-30",
-   "name": "",
-   "place": "Moscone Center",
-   "source": "https://www.wikidata.org/entity/Q142363111"
-  },
   "neurips": {
    "start": "2026-12-06",
    "end": "2026-12-12",
    "name": "",
-   "place": "Sydney",
    "source": "https://www.wikidata.org/entity/Q142266960"
   }
  }

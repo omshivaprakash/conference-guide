@@ -1,7 +1,7 @@
 {
- "checked": "2026-12-07",
- "conferences": 185,
- "matched": 74,
+ "checked": "2026-12-10",
+ "conferences": 194,
+ "matched": 81,
  "unmatched": [
   "bts",
   "ntlf",
@@ -43,6 +43,7 @@
   "aisc",
   "iec",
   "fprwi",
+  "wck",
   "sih",
   "ethindia",
   "osi",
@@ -69,7 +70,6 @@
   "ada",
   "esmo",
   "medica",
-  "aids",
   "bio",
   "wef",
   "imfwb",
@@ -106,8 +106,10 @@
   "saa",
   "ica",
   "wlic",
-  "openrepo",
   "wikimania",
+  "wcna",
+  "ceem",
+  "eseap",
   "junction",
   "hackthenorth",
   "hackmit",
@@ -183,6 +185,12 @@
    "status": 403
   },
   {
+   "id": "ica",
+   "issue": "link blocks robots",
+   "url": "https://www.ica.org",
+   "status": 403
+  },
+  {
    "id": "igf",
    "issue": "link blocks robots",
    "url": "https://www.intgovforum.org",
@@ -210,6 +218,12 @@
    "id": "vivatech",
    "issue": "link blocks robots",
    "url": "https://vivatechnology.com",
+   "status": 403
+  },
+  {
+   "id": "wef",
+   "issue": "link blocks robots",
+   "url": "https://www.weforum.org",
    "status": 403
   },
   {
@@ -258,6 +272,12 @@
    "id": "isc",
    "issue": "link failed",
    "url": "https://sciencecongress.nic.in",
+   "status": 0
+  },
+  {
+   "id": "ntlf",
+   "issue": "link failed",
+   "url": "https://nasscom.in/ntlf",
    "status": 0
   },
   {

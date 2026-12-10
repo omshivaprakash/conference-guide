@@ -52,10 +52,10 @@
   },
   "Yoshua Bengio": {
    "src": "images/yoshua-bengio.jpg",
-   "credit": "Xuthoria",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:ICLR_2025_-_Yoshua_Bengio_02.jpg"
+   "credit": "Emilie Mennesson",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Yoshua_Bengio_at_Berlin_Science_Week_2026.jpg"
   },
   "Hugo Duminil-Copin": {
    "src": "images/hugo-duminil-copin.jpg",
@@ -171,10 +171,10 @@
   },
   "Cyril Ramaphosa": {
    "src": "images/cyril-ramaphosa.jpg",
-   "credit": "Lula Oficial",
-   "license": "CC BY-SA 4.0",
-   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Cyril_Ramaphosa_in_2026.jpg"
+   "credit": "Cesar Itiberê/PR",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Cyril_Ramaphosa_e_Michel_Temer_2_(cropped).jpg"
   },
   "Isaac Herzog": {
    "src": "images/isaac-herzog.jpg",
@@ -463,6 +463,12 @@
    "credit": "WikiConference India, official website",
    "license": "Logo of its owner, shown to identify the conference",
    "source": "https://meta.wikimedia.org/wiki/WikiConference_India"
+  },
+  "wck": {
+   "src": "images/logos/wck.ico",
+   "credit": "WikiConference Kerala, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://meta.wikimedia.org/wiki/WikiConference_Kerala"
   },
   "ossindia": {
    "src": "images/logos/ossindia.png",
@@ -1071,6 +1077,59 @@
    "credit": "Wikimedia Hackathon, official website",
    "license": "Logo of its owner, shown to identify the conference",
    "source": "https://www.mediawiki.org/wiki/Hackathons"
+  },
+  "wcna": {
+   "src": "images/logos/wcna.ico",
+   "credit": "WikiConference North America, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://meta.wikimedia.org/wiki/WikiConference_North_America"
+  },
+  "wikiindaba": {
+   "src": "images/logos/wikiindaba.png",
+   "credit": "Habib M'henni",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:WikiIndaba2018_Tunisia_white_v2_colors.svg"
+  },
+  "wikiarabia": {
+   "src": "images/logos/wikiarabia.png",
+   "credit": "Tarik Raiss",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Logo_Wikiarabia_Marrakech_2019.svg"
+  },
+  "ceem": {
+   "src": "images/logos/ceem.ico",
+   "credit": "Wikimedia CEE Meeting, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://meta.wikimedia.org/wiki/Wikimedia_CEE_Meeting"
+  },
+  "eseap": {
+   "src": "images/logos/eseap.ico",
+   "credit": "ESEAP Conference, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://meta.wikimedia.org/wiki/ESEAP_Conference"
+  },
+  "wikidatacon": {
+   "src": "images/logos/wikidatacon.png",
+   "credit": "Bleeptrack",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:WikidataCon_2017.svg"
+  },
+  "wmsummit": {
+   "src": "images/logos/wmsummit.png",
+   "credit": "Valerie Schandl for Wikimedia Deutschland e.V.",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:RZ_Logo_Wikimedia-Summit_black.svg"
+  },
+  "wikicon": {
+   "src": "images/logos/wikicon.png",
+   "credit": "Martin Kraft",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:WikiCon-Logo-typo.svg"
   },
   "junction": {
    "src": "images/logos/junction.ico",
