@@ -1,7 +1,7 @@
 {
- "checked": "2026-12-10",
+ "checked": "2026-12-14",
  "conferences": 194,
- "matched": 81,
+ "matched": 85,
  "unmatched": [
   "bts",
   "ntlf",
@@ -74,7 +74,6 @@
   "wef",
   "imfwb",
   "milken",
-  "sff",
   "money2020",
   "dreamforce",
   "disrupt",
@@ -106,10 +105,7 @@
   "saa",
   "ica",
   "wlic",
-  "wikimania",
   "wcna",
-  "ceem",
-  "eseap",
   "junction",
   "hackthenorth",
   "hackmit",
@@ -140,6 +136,12 @@
    "id": "aicog",
    "issue": "link blocks robots",
    "url": "https://www.fogsi.org",
+   "status": 403
+  },
+  {
+   "id": "aids",
+   "issue": "link blocks robots",
+   "url": "https://www.iasociety.org",
    "status": 403
   },
   {
@@ -185,12 +187,6 @@
    "status": 403
   },
   {
-   "id": "ica",
-   "issue": "link blocks robots",
-   "url": "https://www.ica.org",
-   "status": 403
-  },
-  {
    "id": "igf",
    "issue": "link blocks robots",
    "url": "https://www.intgovforum.org",
@@ -221,12 +217,6 @@
    "status": 403
   },
   {
-   "id": "wef",
-   "issue": "link blocks robots",
-   "url": "https://www.weforum.org",
-   "status": 403
-  },
-  {
    "id": "whx",
    "issue": "link blocks robots",
    "url": "https://www.worldhealthexpo.com",
@@ -237,6 +227,12 @@
    "issue": "link blocks robots",
    "url": "https://www.ifla.org",
    "status": 403
+  },
+  {
+   "id": "aisc",
+   "issue": "link failed",
+   "url": "https://www.insoso.org",
+   "status": 0
   },
   {
    "id": "bioasia",
@@ -257,6 +253,18 @@
    "status": 0
   },
   {
+   "id": "idid",
+   "issue": "link failed",
+   "url": "https://indiadesignid.com",
+   "status": 0
+  },
+  {
+   "id": "iea",
+   "issue": "link failed",
+   "url": "https://indianeconomicassociation1917.com",
+   "status": 0
+  },
+  {
    "id": "iisf",
    "issue": "link failed",
    "url": "https://www.scienceindiafest.org",
@@ -272,12 +280,6 @@
    "id": "isc",
    "issue": "link failed",
    "url": "https://sciencecongress.nic.in",
-   "status": 0
-  },
-  {
-   "id": "ntlf",
-   "issue": "link failed",
-   "url": "https://nasscom.in/ntlf",
    "status": 0
   },
   {

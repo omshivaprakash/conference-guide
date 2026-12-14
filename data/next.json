@@ -1,6 +1,6 @@
 {
  "about": "Next edition of each conference where a date is known: from Wikidata (CC0), or added by hand with its source. Rewritten by tools/extractors/next/extract.py.",
- "checked": "2026-12-10",
+ "checked": "2026-12-14",
  "next": {
   "ccc": {
    "start": "2026-12-27",
@@ -9,11 +9,11 @@
    "place": "Hamburg Messe",
    "source": "https://www.wikidata.org/entity/Q141455450"
   },
-  "neurips": {
-   "start": "2026-12-06",
-   "end": "2026-12-12",
-   "name": "",
-   "source": "https://www.wikidata.org/entity/Q142266960"
+  "wikimania": {
+   "start": "2027-08-18",
+   "end": "2027-08-21",
+   "name": "Wikimania 2027",
+   "source": "https://www.wikidata.org/entity/Q131924055"
   }
  }
 }
