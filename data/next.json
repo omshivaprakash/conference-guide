@@ -1,13 +1,13 @@
 {
  "about": "Next edition of each conference where a date is known: from Wikidata (CC0), or added by hand with its source. Rewritten by tools/extractors/next/extract.py.",
- "checked": "2026-12-14",
+ "checked": "2026-12-17",
  "next": {
-  "ccc": {
-   "start": "2026-12-27",
-   "end": "2026-12-30",
-   "name": "40C3",
-   "place": "Hamburg Messe",
-   "source": "https://www.wikidata.org/entity/Q141455450"
+  "iclr": {
+   "start": "2027-04-26",
+   "end": "2027-04-30",
+   "name": "",
+   "place": "Moscone Center",
+   "source": "https://www.wikidata.org/entity/Q142363111"
   },
   "wikimania": {
    "start": "2027-08-18",

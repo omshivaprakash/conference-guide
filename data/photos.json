@@ -476,6 +476,12 @@
    "license": "Logo of its owner, shown to identify the conference",
    "source": "https://events.linuxfoundation.org/open-source-summit-india/"
   },
+  "fossmeet": {
+   "src": "images/logos/fossmeet.png",
+   "credit": "FOSSMeet, official website",
+   "license": "Logo of its owner, shown to identify the conference",
+   "source": "https://fossmeet.net"
+  },
   "ces": {
    "src": "images/logos/ces.png",
    "credit": "CES, official website",

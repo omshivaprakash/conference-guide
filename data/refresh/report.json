@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-14",
+ "checked": "2026-12-17",
  "conferences": 194,
  "matched": 85,
  "unmatched": [
@@ -175,12 +175,6 @@
    "status": 403
   },
   {
-   "id": "fossmeet",
-   "issue": "link blocks robots",
-   "url": "https://fossmeet.net",
-   "status": 403
-  },
-  {
    "id": "iasmeet",
    "issue": "link blocks robots",
    "url": "https://www.ias.ac.in",
@@ -217,6 +211,12 @@
    "status": 403
   },
   {
+   "id": "wef",
+   "issue": "link blocks robots",
+   "url": "https://www.weforum.org",
+   "status": 403
+  },
+  {
    "id": "whx",
    "issue": "link blocks robots",
    "url": "https://www.worldhealthexpo.com",
@@ -227,12 +227,6 @@
    "issue": "link blocks robots",
    "url": "https://www.ifla.org",
    "status": 403
-  },
-  {
-   "id": "aisc",
-   "issue": "link failed",
-   "url": "https://www.insoso.org",
-   "status": 0
   },
   {
    "id": "bioasia",
@@ -250,18 +244,6 @@
    "id": "defcon",
    "issue": "link failed",
    "url": "https://defcon.org",
-   "status": 0
-  },
-  {
-   "id": "idid",
-   "issue": "link failed",
-   "url": "https://indiadesignid.com",
-   "status": 0
-  },
-  {
-   "id": "iea",
-   "issue": "link failed",
-   "url": "https://indianeconomicassociation1917.com",
    "status": 0
   },
   {
