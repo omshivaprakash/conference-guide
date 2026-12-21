@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-17",
+ "checked": "2026-12-21",
  "conferences": 194,
  "matched": 85,
  "unmatched": [
@@ -178,6 +178,12 @@
    "id": "iasmeet",
    "issue": "link blocks robots",
    "url": "https://www.ias.ac.in",
+   "status": 403
+  },
+  {
+   "id": "ica",
+   "issue": "link blocks robots",
+   "url": "https://www.ica.org",
    "status": 403
   },
   {

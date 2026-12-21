@@ -1,6 +1,6 @@
 {
  "about": "Next edition of each conference where a date is known: from Wikidata (CC0), or added by hand with its source. Rewritten by tools/extractors/next/extract.py.",
- "checked": "2026-12-17",
+ "checked": "2026-12-21",
  "next": {
   "iclr": {
    "start": "2027-04-26",
