@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-21",
+ "checked": "2026-12-24",
  "conferences": 194,
  "matched": 85,
  "unmatched": [
@@ -181,12 +181,6 @@
    "status": 403
   },
   {
-   "id": "ica",
-   "issue": "link blocks robots",
-   "url": "https://www.ica.org",
-   "status": 403
-  },
-  {
    "id": "igf",
    "issue": "link blocks robots",
    "url": "https://www.intgovforum.org",
@@ -208,6 +202,12 @@
    "id": "sih",
    "issue": "link blocks robots",
    "url": "https://sih.gov.in",
+   "status": 403
+  },
+  {
+   "id": "techsparks",
+   "issue": "link blocks robots",
+   "url": "https://techsparks.yourstory.com",
    "status": 403
   },
   {
@@ -235,6 +235,12 @@
    "status": 403
   },
   {
+   "id": "aisc",
+   "issue": "link failed",
+   "url": "https://www.insoso.org",
+   "status": 0
+  },
+  {
    "id": "bioasia",
    "issue": "link failed",
    "url": "https://bioasia.in",
@@ -250,6 +256,24 @@
    "id": "defcon",
    "issue": "link failed",
    "url": "https://defcon.org",
+   "status": 0
+  },
+  {
+   "id": "idid",
+   "issue": "link failed",
+   "url": "https://indiadesignid.com",
+   "status": 0
+  },
+  {
+   "id": "iea",
+   "issue": "link failed",
+   "url": "https://indianeconomicassociation1917.com",
+   "status": 0
+  },
+  {
+   "id": "iipcwac",
+   "issue": "link failed",
+   "url": "https://netpreserve.org",
    "status": 0
   },
   {
@@ -269,6 +293,12 @@
    "issue": "link failed",
    "url": "https://sciencecongress.nic.in",
    "status": 0
+  },
+  {
+   "id": "mla",
+   "issue": "link failed",
+   "url": "https://www.mla.org",
+   "status": 502
   },
   {
    "id": "spaceapps",
