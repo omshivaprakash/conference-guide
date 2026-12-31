@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28",
+ "checked": "2026-12-31",
  "conferences": 194,
  "matched": 85,
  "unmatched": [
@@ -175,6 +175,12 @@
    "status": 403
   },
   {
+   "id": "fossmeet",
+   "issue": "link blocks robots",
+   "url": "https://fossmeet.net",
+   "status": 403
+  },
+  {
    "id": "iasmeet",
    "issue": "link blocks robots",
    "url": "https://www.ias.ac.in",
@@ -217,6 +223,12 @@
    "status": 403
   },
   {
+   "id": "wef",
+   "issue": "link blocks robots",
+   "url": "https://www.weforum.org",
+   "status": 403
+  },
+  {
    "id": "whx",
    "issue": "link blocks robots",
    "url": "https://www.worldhealthexpo.com",
@@ -244,12 +256,6 @@
    "id": "defcon",
    "issue": "link failed",
    "url": "https://defcon.org",
-   "status": 0
-  },
-  {
-   "id": "iipcwac",
-   "issue": "link failed",
-   "url": "https://netpreserve.org",
    "status": 0
   },
   {
